@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="linen">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yearmark — Annual Checklist, Calendar &amp; Leaderboard</title>
+  <meta name="description" content="A calm, beautifully organized full-year to-do board and calendar with checkboxes, a live competitive leaderboard, scores, grades, and achievement remarks." />
+  <meta name="theme-color" content="#0F6E56" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Yearmark" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <script src="./tailwindcss.min.js"></script>
+  <style>
+    /* ---------------- Curated Theme System ---------------- */
+    :root, [data-theme="linen"] {
+      --ym-bg: #F5F1E8;
+      --ym-bg-glow: radial-gradient(ellipse 90% 45% at 50% -10%, rgba(15, 110, 86, 0.11), transparent 70%);
+      --ym-bg-glow-2: radial-gradient(ellipse 55% 35% at 92% 10%, rgba(217, 119, 6, 0.08), transparent 70%);
+      --ym-card: #FFFFFF;
+      --ym-surface: #EFECE3;
+      --ym-surface-hover: #E7E2D6;
+      --ym-header: rgba(245, 241, 232, 0.88);
+      --ym-border: #E2DBD0;
+      --ym-border-strong: #CEC5B6;
+      --ym-fg: #1C2520;
+      --ym-muted: #5F6E66;
+      --ym-placeholder: #8C9992;
+      --ym-primary: #0F6E56;
+      --ym-primary-hover: #0B5945;
+      --ym-primary-fg: #FFFFFF;
+      --ym-primary-soft: rgba(15, 110, 86, 0.10);
+      --ym-gold: #C87D0A;
+      --ym-gold-soft: rgba(200, 125, 10, 0.12);
+      --ym-coral: #CF5C36;
+      --ym-coral-soft: rgba(207, 92, 54, 0.12);
+      --ym-success: #15803D;
+      --ym-success-soft: rgba(21, 128, 61, 0.12);
+      --ym-danger: #B91C1C;
+      --ym-shadow: 0 2px 10px -2px rgba(28, 37, 32, 0.06), 0 1px 2px rgba(28, 37, 32, 0.04);
+      --ym-shadow-lg: 0 14px 36px -8px rgba(28, 37, 32, 0.16);
+      --ym-cat-1: #0F6E56;
+      --ym-cat-2: #D97706;
+      --ym-cat-3: #2563EB;
+      --ym-cat-4: #CF5C36;
+      --ym-cat-5: #0891B2;
+      --ym-overlay: rgba(24, 32, 28, 0.42);
+    }
+
+    [data-theme="ocean"] {
+      --ym-bg: #EEF3F8;
+      --ym-bg-glow: radial-gradient(ellipse 90% 45% at 50% -10%, rgba(29, 78, 216, 0.10), transparent 70%);
+      --ym-bg-glow-2: radial-gradient(ellipse 55% 35% at 92% 10%, rgba(14, 165, 233, 0.10), transparent 70%);
+      --ym-card: #FFFFFF;
+      --ym-surface: #E4ECF4;
+      --ym-surface-hover: #D8E3EE;
+      --ym-header: rgba(238, 243, 248, 0.88);
+      --ym-border: #D2DCE8;
+      --ym-border-strong: #B8C8DA;
+      --ym-fg: #132233;
+      --ym-muted: #53687E;
+      --ym-placeholder: #8395A8;
+      --ym-primary: #1D4ED8;
+      --ym-primary-hover: #1E40AF;
+      --ym-primary-fg: #FFFFFF;
+      --ym-primary-soft: rgba(29, 78, 216, 0.10);
+      --ym-gold: #C27803;
+      --ym-gold-soft: rgba(194, 120, 3, 0.13);
+      --ym-coral: #D94848;
+      --ym-coral-soft: rgba(217, 72, 72, 0.12);
+      --ym-success: #0D9488;
+      --ym-success-soft: rgba(13, 148, 136, 0.12);
+      --ym-danger: #B91C1C;
+      --ym-shadow: 0 2px 10px -2px rgba(19, 34, 51, 0.06), 0 1px 2px rgba(19, 34, 51, 0.04);
+      --ym-shadow-lg: 0 14px 36px -8px rgba(19, 34, 51, 0.18);
+      --ym-cat-1: #1D4ED8;
+      --ym-cat-2: #0D9488;
+      --ym-cat-3: #D97706;
+      --ym-cat-4: #E11D48;
+      --ym-cat-5: #0284C7;
+      --ym-overlay: rgba(15, 25, 40, 0.44);
+    }
+
+    [data-theme="midnight"] {
+      --ym-bg: #121817;
+      --ym-bg-glow: radial-gradient(ellipse 90% 45% at 50% -10%, rgba(45, 212, 191, 0.12), transparent 70%);
+      --ym-bg-glow-2: radial-gradient(ellipse 55% 35% at 92% 10%, rgba(245, 158, 11, 0.09), transparent 70%);
+      --ym-card: #1A2321;
+      --ym-surface: #222D2B;
+      --ym-surface-hover: #2A3835;
+      --ym-header: rgba(18, 24, 23, 0.88);
+      --ym-border: #2C3936;
+      --ym-border-strong: #3B4C48;
+      --ym-fg: #EEF3F1;
+      --ym-muted: #93A6A0;
+      --ym-placeholder: #687B75;
+      --ym-primary: #2DD4BF;
+      --ym-primary-hover: #14B8A6;
+      --ym-primary-fg: #0D1917;
+      --ym-primary-soft: rgba(45, 212, 191, 0.14);
+      --ym-gold: #FBBF24;
+      --ym-gold-soft: rgba(251, 191, 36, 0.14);
+      --ym-coral: #FB7185;
+      --ym-coral-soft: rgba(251, 113, 133, 0.14);
+      --ym-success: #4ADE80;
+      --ym-success-soft: rgba(74, 222, 128, 0.14);
+      --ym-danger: #F87171;
+      --ym-shadow: 0 2px 12px -2px rgba(0, 0, 0, 0.32);
+      --ym-shadow-lg: 0 18px 42px -8px rgba(0, 0, 0, 0.55);
+      --ym-cat-1: #2DD4BF;
+      --ym-cat-2: #FBBF24;
+      --ym-cat-3: #60A5FA;
+      --ym-cat-4: #FB923C;
+      --ym-cat-5: #4ADE80;
+      --ym-overlay: rgba(4, 8, 7, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--ym-bg);
+      background-image: var(--ym-bg-glow), var(--ym-bg-glow-2);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--ym-fg);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Core Surfaces */
+    .card {
+      background: var(--ym-card);
+      border: 1px solid var(--ym-border);
+      box-shadow: var(--ym-shadow);
+      border-radius: 16px;
+    }
+    .soft-box {
+      background: var(--ym-surface);
+      border: 1px solid var(--ym-border);
+      border-radius: 12px;
+    }
+    .btn-primary {
+      background: var(--ym-primary);
+      color: var(--ym-primary-fg);
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { background: var(--ym-primary-hover); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: var(--ym-card);
+      color: var(--ym-fg);
+      border: 1px solid var(--ym-border);
+      border-radius: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover { background: var(--ym-surface); border-color: var(--ym-border-strong); }
+
+    /* Pill Navigation */
+    .nav-rail {
+      background: var(--ym-surface);
+      border: 1px solid var(--ym-border);
+      border-radius: 12px;
+      padding: 3px;
+      display: inline-flex;
+      gap: 2px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ym-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-tab:hover { color: var(--ym-fg); }
+    .nav-tab.active {
+      background: var(--ym-card);
+      color: var(--ym-fg);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Segmented sub-control */
+    .seg {
+      background: var(--ym-surface);
+      border: 1px solid var(--ym-border);
+      border-radius: 10px;
+      padding: 3px;
+      display: inline-flex;
+      gap: 2px;
+    }
+    .seg-item {
+      border: none;
+      background: transparent;
+      color: var(--ym-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .seg-item:hover { color: var(--ym-fg); }
+    .seg-item.active {
+      background: var(--ym-card);
+      color: var(--ym-fg);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.07);
+    }
+
+    /* Custom Animated Checkbox */
+    .ym-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      border-radius: 6px;
+      border: 1.75px solid var(--ym-border-strong);
+      background: var(--ym-card);
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      margin: 0;
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ym-check:hover {
+      border-color: var(--ym-primary);
+      background: var(--ym-primary-soft);
+    }
+    .ym-check:active { transform: scale(0.86); }
+    .ym-check:focus-visible { outline: 2px solid var(--ym-primary); outline-offset: 2px; }
+    .ym-check::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background-color: var(--ym-primary-fg);
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .ym-check:checked {
+      background: var(--ym-primary);
+      border-color: var(--ym-primary);
+    }
+    .ym-check:checked::before { transform: scale(1); }
+
+    /* Task Row — Clean & Calm */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background-color 0.14s ease;
+    }
+    .task-item:hover { background: var(--ym-surface); }
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--ym-muted);
+    }
+
+    /* Month Grid */
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (min-width: 640px) {
+      .months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .months-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .months-grid.cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1360px) {
+      .months-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .months-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scroll-snap-type: x proximity;
+      align-items: flex-start;
+    }
+    .months-scroll > section {
+      flex: 0 0 300px;
+      width: 300px;
+      scroll-snap-align: start;
+    }
+
+    /* Calendar Day Checkbox */
+    .cal-day {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--ym-border);
+      background: var(--ym-bg);
+      color: var(--ym-fg);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .cal-day:hover { border-color: var(--ym-primary); transform: translateY(-1px); }
+    .cal-day.checked {
+      background: var(--ym-primary);
+      border-color: var(--ym-primary);
+      color: var(--ym-primary-fg);
+      font-weight: 600;
+    }
+    .cal-day.today {
+      box-shadow: inset 0 0 0 2px var(--ym-gold);
+      font-weight: 700;
+    }
+    .cal-day.checked.today {
+      box-shadow: inset 0 0 0 2px var(--ym-card), 0 0 0 1.5px var(--ym-gold);
+    }
+
+    /* Inputs */
+    .ym-input, .ym-select, .ym-textarea {
+      background: var(--ym-bg);
+      color: var(--ym-fg);
+      border: 1px solid var(--ym-border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ym-input::placeholder, .ym-textarea::placeholder { color: var(--ym-placeholder); }
+    .ym-input:focus, .ym-select:focus, .ym-textarea:focus {
+      outline: none;
+      border-color: var(--ym-primary);
+      box-shadow: 0 0 0 3px var(--ym-primary-soft);
+    }
+
+    /* Progress bar */
+    .p-track {
+      height: 6px;
+      background: var(--ym-surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .p-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scrollbars */
+    .thin-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: var(--ym-border-strong); border-radius: 999px; }
+
+    /* Theme Swatch Dot */
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2px solid var(--ym-border);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { box-shadow: 0 0 0 2px var(--ym-card), 0 0 0 4px var(--ym-primary); }
+
+    /* Leader highlight row */
+    .leader-you {
+      background: var(--ym-primary-soft) !important;
+      border-color: color-mix(in srgb, var(--ym-primary) 35%, var(--ym-border)) !important;
+    }
+
+    /* Podium card accents */
+    .podium-1 { border-color: color-mix(in srgb, var(--ym-gold) 45%, var(--ym-border)); background: linear-gradient(180deg, var(--ym-gold-soft) 0%, var(--ym-card) 62%); }
+    .podium-2 { background: linear-gradient(180deg, var(--ym-surface) 0%, var(--ym-card) 62%); }
+    .podium-3 { background: linear-gradient(180deg, var(--ym-coral-soft) 0%, var(--ym-card) 62%); }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.24s ease both; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-in { animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Subtle text helpers */
+    .muted { color: var(--ym-muted); }
+    .accent { color: var(--ym-primary); }
+    .gold { color: var(--ym-gold); }
+    .coral { color: var(--ym-coral); }
+  </style>
+</head>
+<body>
+
+  <!-- Clean Single-Line Top Bar -->
+  <header class="sticky top-0 z-30 border-b" style="background: var(--ym-header); border-color: var(--ym-border); backdrop-filter: blur(12px);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-auto py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Year -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: var(--ym-primary); color: var(--ym-primary-fg); box-shadow: 0 3px 10px -2px var(--ym-primary-soft);">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <path d="M9 14l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-base font-bold tracking-tight">Yearmark</h1>
+          <div class="inline-flex items-center gap-1 text-xs muted">
+            <button id="year-prev" class="hover:opacity-100 opacity-70 cursor-pointer px-0.5" title="Previous year" aria-label="Previous year">‹</button>
+            <span id="year-label" class="font-semibold num" style="color: var(--ym-fg);">2026</span>
+            <button id="year-next" class="hover:opacity-100 opacity-70 cursor-pointer px-0.5" title="Next year" aria-label="Next year">›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Focused 4-Tab Navigation -->
+      <nav class="nav-rail order-3 md:order-2 w-full md:w-auto overflow-x-auto thin-scroll justify-between md:justify-start" aria-label="Primary navigation">
+        <button class="nav-tab active flex-1 md:flex-none justify-center" data-view="checklist" id="nav-checklist">Checklist</button>
+        <button class="nav-tab flex-1 md:flex-none justify-center" data-view="calendar" id="nav-calendar">Calendar</button>
+        <button class="nav-tab flex-1 md:flex-none justify-center" data-view="leaderboard" id="nav-leaderboard">
+          <span>Leaderboard</span>
+          <span id="nav-rank-pill" class="text-xs px-1.5 py-0.5 rounded-full num font-semibold" style="background: var(--ym-gold-soft); color: var(--ym-gold);">#2</span>
+        </button>
+        <button class="nav-tab flex-1 md:flex-none justify-center" data-view="score" id="nav-score">Scorecard</button>
+      </nav>
+
+      <!-- Right Controls: Theme Swatches + Menu + Primary Add -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <!-- Theme Picker -->
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border" style="background: var(--ym-card); border-color: var(--ym-border);" role="group" aria-label="Theme switcher">
+          <button class="swatch active" data-theme-pick="linen" title="Warm Linen &amp; Emerald" aria-label="Linen Emerald theme" style="background: linear-gradient(135deg, #F5F1E8 50%, #0F6E56 50%);"></button>
+          <button class="swatch" data-theme-pick="ocean" title="Ocean Mist" aria-label="Ocean Mist theme" style="background: linear-gradient(135deg, #EEF3F8 50%, #1D4ED8 50%);"></button>
+          <button class="swatch" data-theme-pick="midnight" title="Midnight Teal" aria-label="Midnight Teal theme" style="background: linear-gradient(135deg, #121817 50%, #2DD4BF 50%);"></button>
+        </div>
+
+        <div class="relative">
+          <button id="btn-more" class="btn-ghost w-9 h-9 inline-flex items-center justify-center" title="Options &amp; backup" aria-label="Options and backup" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/><circle cx="5" cy="12" r="1.2"/></svg>
+          </button>
+          <div id="more-menu" class="hidden absolute right-0 mt-2 w-56 card p-1.5 z-40" style="box-shadow: var(--ym-shadow-lg);">
+            <button id="menu-undo" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] flex items-center justify-between cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              <span>Undo last change</span>
+              <span class="muted">Ctrl+Z</span>
+            </button>
+            <button id="menu-profile" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] flex items-center gap-2 cursor-pointer">
+              Edit my name &amp; goal
+            </button>
+            <div class="sm:hidden px-3 py-2 border-t border-b my-1 flex items-center justify-between" style="border-color: var(--ym-border);">
+              <span class="text-xs muted">Theme</span>
+              <div class="flex items-center gap-2">
+                <button class="swatch" data-theme-pick="linen" style="background: linear-gradient(135deg, #F5F1E8 50%, #0F6E56 50%);"></button>
+                <button class="swatch" data-theme-pick="ocean" style="background: linear-gradient(135deg, #EEF3F8 50%, #1D4ED8 50%);"></button>
+                <button class="swatch" data-theme-pick="midnight" style="background: linear-gradient(135deg, #121817 50%, #2DD4BF 50%);"></button>
+              </div>
+            </div>
+            <div class="my-1 border-t" style="border-color: var(--ym-border);"></div>
+            <button id="menu-export" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer">Export JSON backup</button>
+            <label for="menu-import" class="block w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer">Import JSON backup</label>
+            <input id="menu-import" type="file" accept="application/json,.json" class="hidden" />
+            <div class="my-1 border-t" style="border-color: var(--ym-border);"></div>
+            <button id="menu-demo" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer">Restore sample year</button>
+            <button id="menu-clear" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer" style="color: var(--ym-danger);">Clear this year to blank</button>
+          </div>
+        </div>
+
+        <button id="btn-add" class="btn-primary h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add task</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+    <!-- Single Calm Overview Banner (Your Score + Leader to Beat) -->
+    <section id="hero-strip"></section>
+
+    <!-- Active View Container -->
+    <section id="view-checklist"></section>
+    <section id="view-calendar" class="hidden"></section>
+    <section id="view-leaderboard" class="hidden"></section>
+    <section id="view-score" class="hidden"></section>
+  </main>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="modal-backdrop" class="absolute inset-0" style="background: var(--ym-overlay); backdrop-filter: blur(3px);"></div>
+    <div id="modal-box" class="relative z-10 w-full max-w-md card max-h-[90vh] overflow-y-auto thin-scroll fade-up" style="box-shadow: var(--ym-shadow-lg);"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-root" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-[340px] w-[calc(100%-2rem)] pointer-events-none" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'yearmark_state_v2';
+      const LEGACY_KEY = 'yearmark_state_v1';
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const WEEKDAYS = ['S','M','T','W','T','F','S'];
+      const TODAY = new Date(2026, 11, 24); // Dec 24, 2026
+
+      const CATEGORIES = [
+        { id: 'Work', label: 'Work', color: 'var(--ym-cat-1)' },
+        { id: 'Health', label: 'Health', color: 'var(--ym-cat-2)' },
+        { id: 'Learning', label: 'Learning', color: 'var(--ym-cat-3)' },
+        { id: 'Finance', label: 'Finance', color: 'var(--ym-cat-4)' },
+        { id: 'Personal', label: 'Personal', color: 'var(--ym-cat-5)' }
+      ];
+
+      const DEFAULT_ACHIEVEMENTS = [
+        { id: 'ach_first', title: 'First Checkmark', desc: 'Complete your first task of the year.', type: 'tasks_done', target: 1, bonus: 15, remark: 'Every great streak begins with one step.', builtin: true },
+        { id: 'ach_five', title: 'Momentum Builder', desc: 'Complete 5 tasks across the year.', type: 'tasks_done', target: 5, bonus: 25, remark: 'Consistency is starting to stick.', builtin: true },
+        { id: 'ach_fifteen', title: 'Steady Finisher', desc: 'Complete 15 tasks across the year.', type: 'tasks_done', target: 15, bonus: 50, remark: 'Reliable execution month after month.', builtin: true },
+        { id: 'ach_perfect_1', title: 'Perfect Month', desc: 'Complete 100% of tasks in any month.', type: 'perfect_months', target: 1, bonus: 60, remark: 'Spotless execution for an entire month.', builtin: true },
+        { id: 'ach_perfect_3', title: 'Triple Crown', desc: 'Achieve 3 perfect months (100%).', type: 'perfect_months', target: 3, bonus: 110, remark: 'Three spotless months puts you among the leaders.', builtin: true },
+        { id: 'ach_quarter', title: 'Quarter Champion', desc: 'Reach ≥80% completion in any quarter.', type: 'strong_quarters', target: 1, bonus: 75, remark: 'Sustained excellence across three straight months.', builtin: true },
+        { id: 'ach_all_year', title: 'All-Year Streak', desc: 'Finish at least 1 task in all 12 months.', type: 'active_months', target: 12, bonus: 140, remark: 'True staying power from January to December.', builtin: true },
+        { id: 'ach_balanced', title: 'Well-Rounded', desc: 'Complete tasks in all 5 categories.', type: 'categories_done', target: 5, bonus: 50, remark: 'Balanced progress across every area of life.', builtin: true },
+        { id: 'ach_habit_6', title: 'Habit Master', desc: 'Check off a recurring habit in 6+ months.', type: 'best_habit_months', target: 6, bonus: 60, remark: 'Small routines compound into major wins.', builtin: true },
+        { id: 'ach_daily_10', title: 'Calendar Regular', desc: 'Check off 10 days on the yearly calendar.', type: 'daily_checks', target: 10, bonus: 45, remark: 'Showing up daily beats waiting for motivation.', builtin: true },
+        { id: 'ach_reflect', title: 'Thoughtful Reviewer', desc: 'Write notes on 5 completed tasks.', type: 'remarks_written', target: 5, bonus: 35, remark: 'Reflecting turns finished tasks into lessons.', builtin: true }
+      ];
+
+      const DEFAULT_RIVALS = [
+        { id: 'r_aarav', name: 'Aarav Mehta', tag: 'League Leader', score: 1620, donePct: 86, streak: 14, note: 'Consistent every Monday morning', color: '#C87D0A', builtin: true },
+        { id: 'r_priya', name: 'Priya Nair', tag: 'Habit Specialist', score: 1410, donePct: 78, streak: 11, note: 'Rarely misses a monthly habit', color: '#0F6E56', builtin: true },
+        { id: 'r_kabir', name: 'Kabir Rao', tag: 'Steady Climber', score: 1280, donePct: 69, streak: 8, note: 'Strong finisher in Q3 and Q4', color: '#2563EB', builtin: true },
+        { id: 'r_meera', name: 'Meera Joshi', tag: 'Weekend Sprinter', score: 1040, donePct: 58, streak: 5, note: 'Batches big goals on Sundays', color: '#CF5C36', builtin: true },
+        { id: 'r_rohan', name: 'Rohan Kulkarni', tag: 'Fresh Challenger', score: 790, donePct: 45, streak: 3, note: 'Just kicked off his Q4 push', color: '#0891B2', builtin: true }
+      ];
+
+      /* ---------------- Helpers ---------------- */
+      const uid = (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+      const initials = (name) => String(name || 'Y').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase() || 'Y';
+      const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const dKey = (y, m, d) => `${y}-${pad2(m+1)}-${pad2(d)}`;
+      const catColor = (id) => (CATEGORIES.find(c => c.id === id) || CATEGORIES[0]).color;
+
+      function getGrade(ratio) {
+        if (ratio >= 1.0) return { grade: 'S', label: 'Extraordinary', color: 'var(--ym-success)', remark: 'Target surpassed — an unforgettable year!' };
+        if (ratio >= 0.85) return { grade: 'A+', label: 'Top Performer', color: 'var(--ym-success)', remark: 'Outstanding consistency across the board.' };
+        if (ratio >= 0.70) return { grade: 'A', label: 'Strong Year', color: 'var(--ym-primary)', remark: 'Great momentum — one push away from the lead.' };
+        if (ratio >= 0.55) return { grade: 'B+', label: 'Solid Progress', color: 'var(--ym-primary)', remark: 'Steady climb. Keep checking off small wins.' };
+        if (ratio >= 0.40) return { grade: 'B', label: 'Good Traction', color: 'var(--ym-gold)', remark: 'Building rhythm — focus on one open month.' };
+        if (ratio >= 0.20) return { grade: 'C', label: 'Warming Up', color: 'var(--ym-coral)', remark: 'Good start! Pick two easy wins this week.' };
+        return { grade: 'D', label: 'Just Started', color: 'var(--ym-muted)', remark: 'Clean runway ahead. Check off your first task!' };
+      }
+
+      function monthRemark(done, total) {
+        if (total === 0) return 'No tasks yet';
+        const pct = Math.round((done / total) * 100);
+        if (pct === 100) return 'Perfect month!';
+        if (pct >= 80) return 'Nearly spotless';
+        if (pct >= 60) return 'Strong progress';
+        if (pct >= 35) return 'Steady start';
+        if (pct > 0) return 'Warming up';
+        return 'Ready to begin';
+      }
+
+      /* ---------------- Seed Data ---------------- */
+      function buildSeed() {
+        const y = 2026;
+        const t = (m, day, title, category, points, done, remark = '') => ({
+          id: uid('t'), year: y, month: m, day, title, category, points, done, remark
+        });
+
+        const tasks = [
+          // Jan (3/3 = 100%)
+          t(0, 6, 'Set annual goals & budget', 'Finance', 20, true, 'Mapped savings targets early.'),
+          t(0, 14, '10k steps for 15 days', 'Health', 20, true, 'Morning walks stuck nicely.'),
+          t(0, 26, 'Ship Q1 kickoff proposal', 'Work', 25, true, 'Approved on first review.'),
+          // Feb (3/3 = 100%)
+          t(1, 8, 'Finish "Atomic Habits" notes', 'Learning', 20, true, 'Started habit stacking.'),
+          t(1, 18, 'Automate monthly savings', 'Finance', 20, true, 'Auto-transfer active on the 1st.'),
+          t(1, 25, 'Complete 12 gym sessions', 'Health', 25, true, 'New consistency personal best.'),
+          // Mar (2/3)
+          t(2, 7, 'Deliver client prototype v1', 'Work', 30, true, 'Great feedback on demo day.'),
+          t(2, 16, 'Complete SQL tuning course', 'Learning', 25, true, 'Used tips on live queries.'),
+          t(2, 29, 'Cancel unused subscriptions', 'Finance', 15, false, ''),
+          // Apr (2/3)
+          t(3, 10, 'File annual taxes early', 'Finance', 25, true, 'Two weeks ahead of deadline.'),
+          t(3, 19, 'Plan weekend coastal trip', 'Personal', 15, true, 'Booked early and saved.'),
+          t(3, 27, 'Mentor a junior teammate', 'Work', 20, false, ''),
+          // May (2/3)
+          t(4, 7, 'Run first 5K under 30 min', 'Health', 30, true, 'Finished at 28:42!'),
+          t(4, 18, 'Publish portfolio case study', 'Work', 25, true, ''),
+          t(4, 26, 'Declutter & donate clothes', 'Personal', 15, false, ''),
+          // Jun (2/3 — 1 click away from Triple Crown!)
+          t(5, 5, 'Mid-year net worth review', 'Finance', 20, true, 'Ahead of plan by 8%.'),
+          t(5, 16, 'Finish TypeScript deep dive', 'Learning', 25, true, ''),
+          t(5, 25, 'Half-year reflection journal', 'Personal', 20, false, 'Celebrate wins & prune clutter.'),
+          // Jul (2/3)
+          t(6, 9, 'Take 5 days unplugged', 'Personal', 25, true, 'Came back recharged.'),
+          t(6, 18, 'Top up emergency fund', 'Finance', 15, true, ''),
+          t(6, 28, 'Refactor reporting pipeline', 'Work', 30, false, ''),
+          // Aug (2/3)
+          t(7, 8, 'Try a new cardio sport', 'Health', 20, true, 'Played badminton twice weekly.'),
+          t(7, 21, 'Give an internal tech talk', 'Work', 30, true, 'Well received by the team.'),
+          t(7, 30, 'Read two non-fiction books', 'Learning', 20, false, ''),
+          // Sep (2/3)
+          t(8, 10, 'Draft Q4 roadmap', 'Work', 25, true, ''),
+          t(8, 19, 'Rebalance investments', 'Finance', 20, true, ''),
+          t(8, 28, 'Sleep before 11pm streak', 'Health', 25, false, ''),
+          // Oct (2/3)
+          t(9, 11, 'Build weekend side project', 'Learning', 30, true, 'Shipped working prototype.'),
+          t(9, 22, 'Family dinner & photo sync', 'Personal', 20, true, ''),
+          t(9, 30, 'Review insurance policy', 'Finance', 15, false, ''),
+          // Nov (0/3 — 1 click away from All-Year Streak!)
+          t(10, 9, 'Annual self-review draft', 'Work', 25, false, ''),
+          t(10, 18, '30-min daily walk challenge', 'Health', 20, false, ''),
+          t(10, 26, 'Holiday & year-end budget', 'Finance', 15, false, ''),
+          // Dec (1/4 — Current Month!)
+          t(11, 8, 'Back up photos & notes', 'Personal', 15, true, ''),
+          t(11, 16, 'Close Q4 sprint goals', 'Work', 30, false, ''),
+          t(11, 24, 'Finish year-end book', 'Learning', 20, false, ''),
+          t(11, 30, 'Write 2027 top priorities', 'Personal', 25, false, '')
+        ];
+
+        const habits = [
+          { id: uid('h'), year: y, title: 'Exercise 12+ times', category: 'Health', pointsPerMonth: 10, months: [true,true,true,true,true,true,true,true,false,true,false,false] },
+          { id: uid('h'), year: y, title: 'Monthly savings transfer', category: 'Finance', pointsPerMonth: 10, months: [true,true,true,true,true,true,true,true,true,true,true,false] },
+          { id: uid('h'), year: y, title: 'Read 1 book / month', category: 'Learning', pointsPerMonth: 10, months: [true,true,true,false,true,true,false,true,false,true,false,false] },
+          { id: uid('h'), year: y, title: 'Monthly self check-in', category: 'Work', pointsPerMonth: 10, months: [true,true,true,true,true,true,true,true,true,false,false,false] }
+        ];
+
+        const dailyChecks = {};
+        [1,2,3,4,6,8,9,10,12,14,15,17,19,20,21,22,23].forEach(d => { dailyChecks[dKey(y, 11, d)] = true; });
+        [3,5,7,10,14,18,22].forEach(d => { dailyChecks[dKey(y, 0, d)] = true; });
+
+        return {
+          version: 2,
+          theme: 'linen',
+          userName: 'You',
+          activeYear: y,
+          activeView: 'checklist', // 'checklist' | 'calendar' | 'leaderboard' | 'score'
+          layoutMode: 'grid', // 'grid' | 'scroll' | 'Q1' | 'Q2' | 'Q3' | 'Q4'
+          showFilters: false,
+          filters: { search: '', category: 'All', status: 'All' },
+          settings: { annualTarget: 2000, dailyPointValue: 5 },
+          tasks,
+          habits,
+          dailyChecks,
+          monthRemarks: {
+            '2026-0': 'Best start ever — every goal checked off ahead of schedule.',
+            '2026-1': 'Kept the momentum rolling cleanly.'
+          },
+          rivals: JSON.parse(JSON.stringify(DEFAULT_RIVALS)),
+          achievements: JSON.parse(JSON.stringify(DEFAULT_ACHIEVEMENTS))
+        };
+      }
+
+      /* ---------------- State & Persistence ---------------- */
+      let state = loadState();
+      let undoStack = [];
+      let prevUnlocked = new Set();
+      let prevRank = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.tasks)) return hydrateState(p);
+          }
+          // Graceful migration from v1
+          const old = localStorage.getItem(LEGACY_KEY);
+          if (old) {
+            const p = JSON.parse(old);
+            if (p && Array.isArray(p.tasks)) {
+              p.version = 2;
+              p.theme = 'linen';
+              p.userName = 'You';
+              p.activeView = 'checklist';
+              p.layoutMode = 'grid';
+              p.showFilters = false;
+              p.rivals = JSON.parse(JSON.stringify(DEFAULT_RIVALS));
+              p.achievements = JSON.parse(JSON.stringify(DEFAULT_ACHIEVEMENTS));
+              return hydrateState(p);
+            }
+          }
+        } catch (err) {
+          console.warn('State load warning:', err);
+        }
+        return buildSeed();
+      }
+
+      function hydrateState(p) {
+        if (!p.theme) p.theme = 'linen';
+        if (!p.userName) p.userName = 'You';
+        if (!p.activeView || !['checklist','calendar','leaderboard','score'].includes(p.activeView)) p.activeView = 'checklist';
+        if (!p.layoutMode) p.layoutMode = 'grid';
+        if (!p.filters) p.filters = { search: '', category: 'All', status: 'All' };
+        if (!p.settings) p.settings = { annualTarget: 2000, dailyPointValue: 5 };
+        if (!Array.isArray(p.habits)) p.habits = [];
+        if (!p.dailyChecks) p.dailyChecks = {};
+        if (!p.monthRemarks) p.monthRemarks = {};
+        if (!Array.isArray(p.rivals) || !p.rivals.length) p.rivals = JSON.parse(JSON.stringify(DEFAULT_RIVALS));
+        if (!Array.isArray(p.achievements) || !p.achievements.length) p.achievements = JSON.parse(JSON.stringify(DEFAULT_ACHIEVEMENTS));
+        return p;
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function applyTheme(name) {
+        const valid = ['linen','ocean','midnight'].includes(name) ? name : 'linen';
+        state.theme = valid;
+        document.documentElement.setAttribute('data-theme', valid);
+        document.querySelectorAll('[data-theme-pick]').forEach(el => {
+          el.classList.toggle('active', el.dataset.themePick === valid);
+        });
+        saveState();
+      }
+
+      function pushUndo() {
+        undoStack.push(JSON.stringify({
+          tasks: state.tasks, habits: state.habits, dailyChecks: state.dailyChecks,
+          monthRemarks: state.monthRemarks, rivals: state.rivals, achievements: state.achievements,
+          settings: state.settings, userName: state.userName
+        }));
+        if (undoStack.length > 15) undoStack.shift();
+        const btn = document.getElementById('menu-undo');
+        if (btn) btn.disabled = false;
+      }
+
+      function performUndo() {
+        if (!undoStack.length) return;
+        const snap = JSON.parse(undoStack.pop());
+        Object.assign(state, snap);
+        saveState();
+        const btn = document.getElementById('menu-undo');
+        if (btn) btn.disabled = undoStack.length === 0;
+        syncBaselines();
+        renderAll();
+        showToast('Undid last change', '', 'muted');
+      }
+
+      /* ---------------- Metrics & Leaderboard Engine ---------------- */
+      function computeMetrics(year) {
+        const yTasks = state.tasks.filter(t => t.year === year);
+        const yHabits = state.habits.filter(h => h.year === year);
+        const dayVal = Number(state.settings.dailyPointValue) || 5;
+
+        const months = MONTHS.map((name, idx) => {
+          const mt = yTasks.filter(t => t.month === idx);
+          const done = mt.filter(t => t.done).length;
+          const total = mt.length;
+          const taskPts = mt.filter(t => t.done).reduce((s, t) => s + (Number(t.points) || 0), 0);
+          const habitPts = yHabits.reduce((s, h) => s + (h.months[idx] ? (Number(h.pointsPerMonth) || 10) : 0), 0);
+          const dim = daysInMonth(year, idx);
+          let dailyCount = 0;
+          for (let d = 1; d <= dim; d++) if (state.dailyChecks[dKey(year, idx, d)]) dailyCount++;
+          const dailyPts = dailyCount * dayVal;
+
+          return {
+            index: idx, name, short: MONTHS_SHORT[idx], tasks: mt,
+            done, total, pct: total ? Math.round((done / total) * 100) : 0,
+            taskPts, habitPts, dailyCount, dailyPts,
+            totalPts: taskPts + habitPts + dailyPts,
+            remark: monthRemark(done, total)
+          };
+        });
+
+        const totalTasks = yTasks.length;
+        const doneTasks = yTasks.filter(t => t.done).length;
+        const completionPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        const taskPoints = months.reduce((s, m) => s + m.taskPts, 0);
+        const habitPoints = months.reduce((s, m) => s + m.habitPts, 0);
+        const dailyChecksCount = months.reduce((s, m) => s + m.dailyCount, 0);
+        const dailyPoints = dailyChecksCount * dayVal;
+        const activeMonths = months.filter(m => m.done > 0).length;
+        const perfectMonths = months.filter(m => m.total > 0 && m.done === m.total).length;
+        const strongQuarters = [0,1,2,3].filter(q => {
+          const sl = months.slice(q*3, q*3+3);
+          const d = sl.reduce((s, m) => s + m.done, 0);
+          const tot = sl.reduce((s, m) => s + m.total, 0);
+          return tot > 0 && d / tot >= 0.8;
+        }).length;
+        const categoriesDone = new Set(yTasks.filter(t => t.done).map(t => t.category)).size;
+        const bestHabitMonths = yHabits.reduce((mx, h) => Math.max(mx, h.months.filter(Boolean).length), 0);
+        const remarksWritten = yTasks.filter(t => t.done && (t.remark || '').trim()).length;
+
+        const statsMap = {
+          tasks_done: doneTasks, perfect_months: perfectMonths, strong_quarters: strongQuarters,
+          active_months: activeMonths, categories_done: categoriesDone, best_habit_months: bestHabitMonths,
+          daily_checks: dailyChecksCount, remarks_written: remarksWritten, total_task_points: taskPoints
+        };
+
+        const achievements = state.achievements.map(a => {
+          const cur = Number(statsMap[a.type] ?? 0);
+          const tgt = Math.max(1, Number(a.target) || 1);
+          return { ...a, current: cur, target: tgt, pct: Math.min(100, Math.round((cur / tgt) * 100)), unlocked: cur >= tgt };
+        });
+
+        const bonusPoints = achievements.filter(a => a.unlocked).reduce((s, a) => s + (Number(a.bonus) || 0), 0);
+        const totalScore = taskPoints + habitPoints + dailyPoints + bonusPoints;
+        const annualTarget = Math.max(100, Number(state.settings.annualTarget) || 2000);
+        const gradeInfo = getGrade(totalScore / annualTarget);
+
+        // Compute current streak (active days in Dec or total active months)
+        let streak = 0;
+        if (year === TODAY.getFullYear()) {
+          for (let d = TODAY.getDate() - 1; d >= 1; d--) {
+            if (state.dailyChecks[dKey(year, TODAY.getMonth(), d)]) streak++;
+            else break;
+          }
+          if (state.dailyChecks[dKey(year, TODAY.getMonth(), TODAY.getDate())]) streak++;
+        } else {
+          streak = activeMonths;
+        }
+
+        // Build Live Leaderboard
+        const youEntry = {
+          id: '__you__',
+          name: state.userName || 'You',
+          tag: gradeInfo.label,
+          score: totalScore,
+          donePct: completionPct,
+          streak: Math.max(streak, activeMonths),
+          note: `${doneTasks}/${totalTasks} tasks · ${achievements.filter(a => a.unlocked).length} badges`,
+          color: 'var(--ym-primary)',
+          isYou: true
+        };
+
+        const standings = [
+          youEntry,
+          ...state.rivals.map(r => ({ ...r, isYou: false }))
+        ].sort((a, b) => b.score - a.score || (b.isYou ? -1 : 1));
+
+        standings.forEach((s, idx) => { s.rank = idx + 1; });
+        const youIdx = standings.findIndex(s => s.isYou);
+        const myRank = youIdx + 1;
+        const leader = standings[0];
+        const nextRival = youIdx > 0 ? standings[youIdx - 1] : null;
+        const gapToNext = nextRival ? nextRival.score - totalScore : 0;
+        const gapToLeader = leader && !leader.isYou ? leader.score - totalScore : 0;
+
+        const catStats = CATEGORIES.map(c => {
+          const ct = yTasks.filter(t => t.category === c.id);
+          const d = ct.filter(t => t.done).length;
+          const pts = ct.filter(t => t.done).reduce((s, t) => s + (Number(t.points) || 0), 0);
+          return { ...c, total: ct.length, done: d, pct: ct.length ? Math.round((d/ct.length)*100) : 0, pts };
+        });
+
+        const nextAch = achievements.filter(a => !a.unlocked).sort((a, b) => b.pct - a.pct)[0];
+
+        return {
+          year, months, totalTasks, doneTasks, completionPct,
+          taskPoints, habitPoints, dailyPoints, dailyChecksCount, bonusPoints,
+          totalScore, annualTarget, targetPct: Math.min(100, Math.round((totalScore / annualTarget) * 100)),
+          gradeInfo, achievements, unlockedCount: achievements.filter(a => a.unlocked).length,
+          catStats, standings, myRank, leader, nextRival, gapToNext, gapToLeader,
+          activeMonths, perfectMonths, nextAch, streak: Math.max(streak, activeMonths)
+        };
+      }
+
+      function syncBaselines() {
+        const m = computeMetrics(state.activeYear);
+        prevUnlocked = new Set(m.achievements.filter(a => a.unlocked).map(a => a.id));
+        prevRank = m.myRank;
+      }
+
+      function celebrateChanges() {
+        const m = computeMetrics(state.activeYear);
+        m.achievements.forEach(a => {
+          if (a.unlocked && !prevUnlocked.has(a.id)) {
+            showToast(`Badge Unlocked: ${a.title}`, `+${a.bonus} bonus pts · ${a.remark}`, 'gold');
+          }
+        });
+        prevUnlocked = new Set(m.achievements.filter(a => a.unlocked).map(a => a.id));
+
+        if (prevRank !== null && m.myRank < prevRank) {
+          const passed = m.standings[m.myRank];
+          showToast(
+            m.myRank === 1 ? 'You took #1 on the Leaderboard!' : `Rank Up! Now #${m.myRank} of ${m.standings.length}`,
+            passed ? `You just passed ${passed.name}!` : 'Keep the lead strong.',
+            'gold'
+          );
+        }
+        prevRank = m.myRank;
+      }
+
+      function showToast(title, subtitle = '', tone = 'primary') {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = 'toast-in pointer-events-auto card px-3.5 py-2.5 flex items-start gap-2.5';
+        el.style.boxShadow = 'var(--ym-shadow-lg)';
+        const dot = tone === 'gold' ? 'var(--ym-gold)' : tone === 'success' ? 'var(--ym-success)' : tone === 'muted' ? 'var(--ym-muted)' : 'var(--ym-primary)';
+        el.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0" style="background:${dot};"></span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-semibold leading-snug">${esc(title)}</div>
+            ${subtitle ? `<div class="text-xs muted leading-snug mt-0.5">${esc(subtitle)}</div>` : ''}
+          </div>
+        `;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 260);
+        }, tone === 'gold' ? 4600 : 2800);
+      }
+
+      /* ---------------- Hero Banner (Simple & Motivating) ---------------- */
+      function renderHero(m) {
+        const rankPill = document.getElementById('nav-rank-pill');
+        if (rankPill) rankPill.textContent = `#${m.myRank}`;
+
+        const leaderPct = m.leader && m.leader.score > 0
+          ? Math.min(100, Math.round((m.totalScore / m.leader.score) * 100))
+          : 100;
+
+        const rivalHeadline = m.nextRival
+          ? `<strong>${m.gapToNext} pts</strong> behind <strong>${esc(m.nextRival.name)}</strong> (#${m.nextRival.rank})`
+          : `You're leading the pack! <strong>#${1} of ${m.standings.length}</strong>`;
+
+        const el = document.getElementById('hero-strip');
+        el.innerHTML = `
+          <div class="card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Left: Score + Grade -->
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl num shrink-0 border" style="background: var(--ym-primary-soft); color: var(--ym-primary); border-color: color-mix(in srgb, var(--ym-primary) 22%, var(--ym-border));">
+                ${m.gradeInfo.grade}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-xl font-bold num leading-none">${m.totalScore.toLocaleString()}</span>
+                  <span class="text-xs muted num">pts · ${m.doneTasks}/${m.totalTasks} tasks done</span>
+                </div>
+                <div class="text-xs mt-1 muted truncate">${esc(m.gradeInfo.label)} — ${esc(m.gradeInfo.remark)}</div>
+              </div>
+            </div>
+
+            <!-- Right: Clean Leader-to-Beat Strip -->
+            <div class="flex-1 lg:max-w-[460px] soft-box px-3.5 py-2.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs num" style="background: var(--ym-gold-soft); color: var(--ym-gold);">
+                #${m.myRank}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="truncate">${rivalHeadline}</span>
+                  <button type="button" id="hero-go-board" class="font-semibold shrink-0 cursor-pointer hover:underline" style="color: var(--ym-primary);">Standings →</button>
+                </div>
+                <div class="p-track mt-1.5" style="background: var(--ym-card);">
+                  <div class="p-fill" style="width:${leaderPct}%; background: ${m.myRank === 1 ? 'var(--ym-gold)' : 'var(--ym-primary)'};"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('hero-go-board').addEventListener('click', () => {
+          state.activeView = 'leaderboard';
+          saveState();
+          renderAll();
+        });
+      }
+
+      /* ---------------- View 1: Checklist (12 Month Columns — Clean!) ---------------- */
+      function renderChecklist(m) {
+        const el = document.getElementById('view-checklist');
+        const layout = state.layoutMode || 'grid';
+        const f = state.filters;
+        const q = (f.search || '').trim().toLowerCase();
+
+        let visible = m.months;
+        let wrapClass = 'months-grid cols-4';
+        if (layout === 'scroll') wrapClass = 'months-scroll thin-scroll';
+        else if (layout.startsWith('Q')) {
+          const qi = Number(layout[1]) - 1;
+          visible = m.months.slice(qi * 3, qi * 3 + 3);
+          wrapClass = 'months-grid cols-3';
+        }
+
+        const activeFilterCount = (f.category !== 'All' ? 1 : 0) + (f.status !== 'All' ? 1 : 0) + (q ? 1 : 0);
+
+        const toolbar = `
+          <div class="space-y-3 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="seg overflow-x-auto max-w-full" role="group" aria-label="Year layout">
+                ${[['grid','All 12 Grid'],['scroll','Scroll Row'],['Q1','Q1'],['Q2','Q2'],['Q3','Q3'],['Q4','Q4']].map(([k, lbl]) => `
+                  <button class="seg-item ${layout === k ? 'active' : ''}" data-layout="${k}">${lbl}</button>
+                `).join('')}
+              </div>
+
+              <button id="btn-toggle-filters" class="btn-ghost h-8 px-3 text-xs inline-flex items-center gap-1.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span>Filters${activeFilterCount ? ` (${activeFilterCount})` : ''}</span>
+              </button>
+            </div>
+
+            ${state.showFilters ? `
+              <div class="card p-3 flex flex-wrap items-center gap-2.5 fade-up">
+                <input id="f-search" type="search" value="${esc(f.search)}" placeholder="Search tasks or notes..." class="ym-input flex-1 min-w-[180px] py-1.5 text-xs" />
+                <select id="f-cat" class="ym-select w-auto py-1.5 text-xs">
+                  <option value="All" ${f.category === 'All' ? 'selected' : ''}>All categories</option>
+                  ${CATEGORIES.map(c => `<option value="${c.id}" ${f.category === c.id ? 'selected' : ''}>${c.label}</option>`).join('')}
+                </select>
+                <select id="f-status" class="ym-select w-auto py-1.5 text-xs">
+                  <option value="All" ${f.status === 'All' ? 'selected' : ''}>All status</option>
+                  <option value="Open" ${f.status === 'Open' ? 'selected' : ''}>Open only</option>
+                  <option value="Done" ${f.status === 'Done' ? 'selected' : ''}>Completed only</option>
+                </select>
+                ${activeFilterCount ? `<button id="f-reset" class="text-xs font-medium cursor-pointer px-2 hover:underline" style="color: var(--ym-primary);">Clear</button>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        const cards = visible.map(mo => {
+          const isNow = state.activeYear === TODAY.getFullYear() && mo.index === TODAY.getMonth();
+          const isPerfect = mo.total > 0 && mo.done === mo.total;
+
+          const items = mo.tasks.filter(t => {
+            if (f.category !== 'All' && t.category !== f.category) return false;
+            if (f.status === 'Open' && t.done) return false;
+            if (f.status === 'Done' && !t.done) return false;
+            if (q && !t.title.toLowerCase().includes(q) && !(t.remark || '').toLowerCase().includes(q)) return false;
+            return true;
+          }).sort((a, b) => (a.done !== b.done ? (a.done ? 1 : -1) : (a.day || 99) - (b.day || 99)));
+
+          return `
+            <section class="card flex flex-col overflow-hidden" style="${isNow ? 'border-color: color-mix(in srgb, var(--ym-primary) 55%, var(--ym-border));' : ''}">
+              <!-- Clean Month Header -->
+              <div class="px-4 pt-3.5 pb-3 border-b" style="border-color: var(--ym-border); ${isNow ? 'background: var(--ym-primary-soft);' : ''}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <h2 class="text-sm font-bold tracking-tight truncate">${mo.name}</h2>
+                    ${isNow ? `<span class="text-xs px-1.5 py-0.5 rounded-md font-semibold" style="background: var(--ym-primary); color: var(--ym-primary-fg);">Now</span>` : ''}
+                    ${isPerfect ? `<span class="text-xs px-1.5 py-0.5 rounded-md font-semibold" style="background: var(--ym-success-soft); color: var(--ym-success);">100%</span>` : ''}
+                  </div>
+                  <span class="text-xs font-semibold num muted">${mo.done}/${mo.total}</span>
+                </div>
+                <div class="p-track mt-2.5">
+                  <div class="p-fill" style="width:${mo.pct}%; background:${isPerfect ? 'var(--ym-success)' : 'var(--ym-primary)'};"></div>
+                </div>
+              </div>
+
+              <!-- Spacious Checklist Items -->
+              <div class="p-2 flex-1 flex flex-col gap-0.5 min-h-[120px] max-h-[290px] overflow-y-auto thin-scroll">
+                ${items.length ? items.map(t => `
+                  <div class="task-item ${t.done ? 'done' : ''}">
+                    <input type="checkbox" class="ym-check" data-check="${esc(t.id)}" ${t.done ? 'checked' : ''} aria-label="Complete ${esc(t.title)}" />
+                    <button type="button" class="flex-1 min-w-0 text-left bg-transparent border-0 p-0 cursor-pointer flex items-center justify-between gap-2" data-edit="${esc(t.id)}">
+                      <span class="task-text text-[13px] truncate" title="${esc(t.title)}">${esc(t.title)}</span>
+                      <span class="text-xs num shrink-0 font-medium" style="color: ${t.done ? 'var(--ym-success)' : 'var(--ym-muted)'};">${t.done ? '+' : ''}${t.points}</span>
+                    </button>
+                  </div>
+                `).join('') : `<div class="flex-1 flex items-center justify-center py-6 text-xs muted">${mo.tasks.length ? 'No match' : 'Nothing scheduled yet'}</div>`}
+              </div>
+
+              <!-- Quick Inline Add + Short Remark -->
+              <form class="px-3 py-2 border-t flex items-center gap-1.5" style="border-color: var(--ym-border);" data-qadd="${mo.index}">
+                <input type="text" placeholder="+ Add task..." class="ym-input py-1.5 text-xs flex-1 border-transparent" style="background: var(--ym-surface);" aria-label="Add task to ${mo.name}" />
+              </form>
+              <div class="px-4 py-2 text-xs muted flex items-center justify-between border-t" style="border-color: var(--ym-border); background: color-mix(in srgb, var(--ym-surface) 45%, var(--ym-card));">
+                <span>${esc(mo.remark)}</span>
+                <span class="font-semibold num" style="color: var(--ym-fg);">${mo.totalPts} pts</span>
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        el.innerHTML = toolbar + `<div class="${wrapClass} fade-up">${cards}</div>`;
+
+        el.querySelectorAll('[data-layout]').forEach(b => b.addEventListener('click', () => {
+          state.layoutMode = b.dataset.layout;
+          saveState();
+          renderChecklist(computeMetrics(state.activeYear));
+        }));
+        document.getElementById('btn-toggle-filters').addEventListener('click', () => {
+          state.showFilters = !state.showFilters;
+          saveState();
+          renderChecklist(computeMetrics(state.activeYear));
+        });
+        const fs = document.getElementById('f-search');
+        if (fs) fs.addEventListener('input', (e) => {
+          state.filters.search = e.target.value;
+          const pos = e.target.selectionStart;
+          renderChecklist(computeMetrics(state.activeYear));
+          const nf = document.getElementById('f-search');
+          if (nf) { nf.focus(); try { nf.setSelectionRange(pos, pos); } catch {} }
+        });
+        const fc = document.getElementById('f-cat');
+        if (fc) fc.addEventListener('change', (e) => { state.filters.category = e.target.value; renderChecklist(computeMetrics(state.activeYear)); });
+        const fst = document.getElementById('f-status');
+        if (fst) fst.addEventListener('change', (e) => { state.filters.status = e.target.value; renderChecklist(computeMetrics(state.activeYear)); });
+        const fr = document.getElementById('f-reset');
+        if (fr) fr.addEventListener('click', () => { state.filters = { search:'', category:'All', status:'All' }; renderChecklist(computeMetrics(state.activeYear)); });
+
+        el.querySelectorAll('[data-check]').forEach(cb => cb.addEventListener('change', (e) => {
+          const t = state.tasks.find(x => x.id === cb.dataset.check);
+          if (!t) return;
+          pushUndo();
+          t.done = e.target.checked;
+          saveState();
+          if (t.done) showToast(`+${t.points} pts earned`, t.title, 'success');
+          celebrateChanges();
+          renderAll();
+        }));
+        el.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openTaskModal(b.dataset.edit)));
+        el.querySelectorAll('[data-qadd]').forEach(form => form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = form.querySelector('input');
+          const title = inp.value.trim();
+          if (!title) return;
+          const mIdx = Number(form.dataset.qadd);
+          pushUndo();
+          state.tasks.push({ id: uid('t'), year: state.activeYear, month: mIdx, day: null, title, category: state.filters.category !== 'All' ? state.filters.category : 'Personal', points: 15, done: false, remark: '' });
+          saveState();
+          renderAll();
+          showToast(`Added to ${MONTHS[mIdx]}`, `${title} · 15 pts`, 'primary');
+        }));
+      }
+
+      /* ---------------- View 2: Calendar (12-Month Day Checkboxes) ---------------- */
+      function renderCalendar(m) {
+        const el = document.getElementById('view-calendar');
+        const y = state.activeYear;
+
+        const cards = m.months.map(mo => {
+          const isNow = y === TODAY.getFullYear() && mo.index === TODAY.getMonth();
+          const first = new Date(y, mo.index, 1).getDay();
+          const dim = daysInMonth(y, mo.index);
+          const dueMap = {};
+          mo.tasks.forEach(t => { if (t.day) dueMap[t.day] = (dueMap[t.day] || 0) + 1; });
+
+          const blanks = '<div></div>'.repeat(first);
+          const days = Array.from({ length: dim }, (_, i) => {
+            const d = i + 1;
+            const k = dKey(y, mo.index, d);
+            const checked = !!state.dailyChecks[k];
+            const isToday = y === TODAY.getFullYear() && mo.index === TODAY.getMonth() && d === TODAY.getDate();
+            const hasDue = !!dueMap[d];
+            return `
+              <button type="button" class="cal-day ${checked ? 'checked' : ''} ${isToday ? 'today' : ''}" data-day="${k}" aria-pressed="${checked}" title="${mo.name} ${d}${hasDue ? ` · ${dueMap[d]} goal(s)` : ''}">
+                <span>${d}</span>
+                ${hasDue ? `<span class="w-1.5 h-1.5 rounded-full absolute bottom-1" style="background:${checked ? 'var(--ym-primary-fg)' : 'var(--ym-gold)'};"></span>` : ''}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <article class="card overflow-hidden">
+              <div class="px-4 py-3 border-b flex items-center justify-between" style="border-color: var(--ym-border); ${isNow ? 'background: var(--ym-primary-soft);' : ''}">
+                <h2 class="text-sm font-bold">${mo.name}</h2>
+                <span class="text-xs num font-semibold" style="color:${mo.dailyCount ? 'var(--ym-primary)' : 'var(--ym-muted)'};">${mo.dailyCount}/${dim} days · +${mo.dailyPts}</span>
+              </div>
+              <div class="p-3">
+                <div class="grid grid-cols-7 gap-1 mb-1.5 text-center text-xs muted font-semibold">
+                  ${WEEKDAYS.map(w => `<div>${w}</div>`).join('')}
+                </div>
+                <div class="grid grid-cols-7 gap-1">${blanks}${days}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        el.innerHTML = `
+          <div class="fade-up space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs muted">
+              <span>Tap any date to check it off and earn <strong style="color:var(--ym-fg);">+${state.settings.dailyPointValue} pts</strong> toward your leaderboard score.</span>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded" style="background:var(--ym-primary);"></span> Checked</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:var(--ym-gold);"></span> Goal due</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2" style="border-color:var(--ym-gold);"></span> Today</span>
+              </div>
+            </div>
+            <div class="months-grid cols-4">${cards}</div>
+          </div>
+        `;
+
+        el.querySelectorAll('[data-day]').forEach(btn => btn.addEventListener('click', () => {
+          const k = btn.dataset.day;
+          pushUndo();
+          if (state.dailyChecks[k]) delete state.dailyChecks[k];
+          else {
+            state.dailyChecks[k] = true;
+            showToast(`+${state.settings.dailyPointValue} pts earned`, `Checked off ${k}`, 'success');
+          }
+          saveState();
+          celebrateChanges();
+          renderAll();
+        }));
+      }
+
+      /* ---------------- View 3: Leaderboard & Achievements ---------------- */
+      function renderLeaderboard(m) {
+        const el = document.getElementById('view-leaderboard');
+        const top3 = m.standings.slice(0, 3);
+        // Podium order: 2nd, 1st, 3rd on desktop
+        const podiumOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
+
+        const podiumHTML = podiumOrder.map(p => {
+          const medalBg = p.rank === 1 ? 'var(--ym-gold-soft)' : p.rank === 2 ? 'var(--ym-surface)' : 'var(--ym-coral-soft)';
+          const medalFg = p.rank === 1 ? 'var(--ym-gold)' : p.rank === 2 ? 'var(--ym-fg)' : 'var(--ym-coral)';
+          const cls = p.rank === 1 ? 'podium-1 md:-mt-3' : p.rank === 2 ? 'podium-2' : 'podium-3';
+          return `
+            <article class="card ${cls} p-5 flex flex-col items-center text-center relative">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full mb-3 num" style="background:${medalBg}; color:${medalFg};">${p.rank === 1 ? 'Leader · #1' : `#${p.rank}`}</span>
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-sm mb-2.5" style="background:${p.color}; color:#FFFFFF;">${esc(initials(p.name))}</div>
+              <h3 class="text-sm font-bold flex items-center gap-1.5">
+                <span>${esc(p.name)}</span>
+                ${p.isYou ? `<span class="text-xs px-1.5 py-0.5 rounded font-semibold" style="background:var(--ym-primary-soft); color:var(--ym-primary);">You</span>` : ''}
+              </h3>
+              <p class="text-xs muted mt-0.5">${esc(p.tag)}</p>
+              <div class="text-2xl font-bold num mt-3">${p.score.toLocaleString()} <span class="text-xs font-normal muted">pts</span></div>
+              <div class="text-xs muted mt-1 num">${p.donePct}% done · ${p.streak} streak</div>
+            </article>
+          `;
+        }).join('');
+
+        const maxScore = Math.max(100, ...m.standings.map(s => s.score));
+
+        const rowsHTML = m.standings.map(s => {
+          const diff = s.score - m.totalScore;
+          const diffLabel = s.isYou
+            ? 'You'
+            : diff > 0
+              ? `${diff} pts ahead`
+              : `${Math.abs(diff)} pts behind`;
+          const diffColor = s.isYou ? 'var(--ym-primary)' : diff > 0 ? 'var(--ym-coral)' : 'var(--ym-success)';
+          const barW = Math.max(4, Math.round((s.score / maxScore) * 100));
+
+          return `
+            <div class="rounded-xl border px-3.5 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 transition-colors ${s.isYou ? 'leader-you' : ''}" style="border-color: var(--ym-border); background: ${s.isYou ? '' : 'var(--ym-bg)'};">
+              <div class="w-7 text-center font-bold text-sm num shrink-0" style="color:${s.rank === 1 ? 'var(--ym-gold)' : 'var(--ym-muted)'};">#${s.rank}</div>
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0" style="background:${s.color}; color:#FFFFFF;">${esc(initials(s.name))}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-semibold truncate">${esc(s.name)}</span>
+                  ${s.isYou ? `<span class="text-xs px-1.5 py-0.5 rounded font-semibold" style="background:var(--ym-primary); color:var(--ym-primary-fg);">You</span>` : ''}
+                </div>
+                <div class="text-xs muted truncate">${esc(s.note)}</div>
+                <div class="p-track mt-1.5 max-w-[260px]" style="background: var(--ym-surface);">
+                  <div class="p-fill" style="width:${barW}%; background:${s.isYou ? 'var(--ym-primary)' : s.rank === 1 ? 'var(--ym-gold)' : 'var(--ym-muted)'};"></div>
+                </div>
+              </div>
+              <div class="text-right shrink-0 ml-auto">
+                <div class="text-sm font-bold num">${s.score.toLocaleString()} pts</div>
+                <div class="text-xs font-medium num" style="color:${diffColor};">${diffLabel}</div>
+              </div>
+              ${!s.isYou ? `
+                <button type="button" class="text-xs muted hover:underline cursor-pointer shrink-0" data-edit-rival="${esc(s.id)}">Edit</button>
+              ` : `
+                <button type="button" class="text-xs font-medium hover:underline cursor-pointer shrink-0" style="color:var(--ym-primary);" id="lb-edit-me">Rename</button>
+              `}
+            </div>
+          `;
+        }).join('');
+
+        const achCards = m.achievements.map(a => `
+          <article class="card p-4 flex flex-col justify-between gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="text-sm font-semibold truncate">${esc(a.title)}</h4>
+                <p class="text-xs muted mt-0.5">${esc(a.desc)}</p>
+              </div>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 num" style="background:${a.unlocked ? 'var(--ym-success-soft)' : 'var(--ym-surface)'}; color:${a.unlocked ? 'var(--ym-success)' : 'var(--ym-muted)'};">
+                ${a.unlocked ? `+${a.bonus}` : `${a.current}/${a.target}`}
+              </span>
+            </div>
+            <div class="text-xs italic muted">${a.unlocked ? `“${esc(a.remark)}”` : `Reward: +${a.bonus} pts`}</div>
+            <div class="p-track">
+              <div class="p-fill" style="width:${a.pct}%; background:${a.unlocked ? 'var(--ym-success)' : 'var(--ym-primary)'};"></div>
+            </div>
+          </article>
+        `).join('');
+
+        el.innerHTML = `
+          <div class="space-y-6 fade-up">
+            <!-- Header Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold tracking-tight">Annual League Leaderboard (${state.activeYear})</h2>
+                <p class="text-xs muted mt-0.5">
+                  ${m.nextRival ? `Earn <strong>${m.gapToNext} more pts</strong> to overtake <strong>${esc(m.nextRival.name)}</strong> for #${m.nextRival.rank}!` : `You hold #1! Stay ahead by checking off tasks and daily streaks.`}
+                </p>
+              </div>
+              <button type="button" id="btn-add-rival" class="btn-primary h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add rival
+              </button>
+            </div>
+
+            <!-- Top 3 Podium -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">${podiumHTML}</div>
+
+            <!-- Full Standings -->
+            <div class="card p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-center justify-between pb-1">
+                <h3 class="text-sm font-bold">Full Standings (${m.standings.length})</h3>
+                <span class="text-xs muted">Updates live as you check off tasks</span>
+              </div>
+              ${rowsHTML}
+            </div>
+
+            <!-- Achievements & Bonus Points -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold">Achievements (${m.unlockedCount}/${m.achievements.length} unlocked)</h3>
+                  <p class="text-xs muted">Total bonus earned: <strong class="num" style="color:var(--ym-success);">+${m.bonusPoints} pts</strong></p>
+                </div>
+                <button type="button" id="btn-add-ach" class="btn-ghost h-8 px-3 text-xs">+ Custom achievement</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${achCards}</div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-add-rival').addEventListener('click', () => openRivalModal(null));
+        document.getElementById('lb-edit-me').addEventListener('click', openProfileModal);
+        document.getElementById('btn-add-ach').addEventListener('click', openAchievementModal);
+        el.querySelectorAll('[data-edit-rival]').forEach(b => b.addEventListener('click', () => openRivalModal(b.dataset.editRival)));
+      }
+
+      /* ---------------- View 4: Scorecard & Habits ---------------- */
+      function renderScore(m) {
+        const el = document.getElementById('view-score');
+
+        // Crisp SVG monthly chart
+        const maxPts = Math.max(40, ...m.months.map(x => x.totalPts));
+        const W = 740, H = 200, pL = 38, pR = 10, pT = 18, pB = 30;
+        const cW = W - pL - pR, cH = H - pT - pB, slot = cW / 12, bW = Math.min(34, slot * 0.6);
+
+        const grid = [0, 0.5, 1].map(f => {
+          const y = pT + cH - cH * f;
+          return `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="var(--ym-border)" stroke-dasharray="${f === 0 ? 'none' : '3 3'}" />
+                  <text x="${pL-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--ym-muted)">${Math.round(maxPts*f)}</text>`;
+        }).join('');
+
+        const bars = m.months.map((mo, i) => {
+          const h = mo.totalPts ? Math.max(4, (mo.totalPts / maxPts) * cH) : 0;
+          const x = pL + i * slot + (slot - bW) / 2;
+          const y = pT + cH - h;
+          const perfect = mo.total > 0 && mo.done === mo.total;
+          const fill = perfect ? 'var(--ym-success)' : 'var(--ym-primary)';
+          return `<g>
+            <title>${mo.name}: ${mo.totalPts} pts (${mo.done}/${mo.total} done)</title>
+            <rect x="${x}" y="${y}" width="${bW}" height="${h}" rx="5" fill="${fill}" opacity="${mo.totalPts ? 0.92 : 0.2}" />
+            ${mo.totalPts ? `<text x="${x+bW/2}" y="${Math.max(12, y-5)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ym-fg)">${mo.totalPts}</text>` : ''}
+            <text x="${x+bW/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ym-muted)">${mo.short}</text>
+          </g>`;
+        }).join('');
+
+        const yHabits = state.habits.filter(h => h.year === state.activeYear);
+        const habitRows = yHabits.map(h => {
+          const cnt = h.months.filter(Boolean).length;
+          return `
+            <tr>
+              <td class="px-4 py-2.5 border-b text-xs font-medium sticky left-0 z-10" style="background: var(--ym-card); border-color: var(--ym-border); min-width: 170px;">
+                <button type="button" class="text-left bg-transparent border-0 p-0 cursor-pointer hover:underline" data-edit-habit="${esc(h.id)}">${esc(h.title)}</button>
+              </td>
+              ${MONTHS_SHORT.map((_, idx) => `
+                <td class="px-1 py-2 border-b text-center" style="border-color: var(--ym-border);">
+                  <input type="checkbox" class="ym-check mx-auto" data-h-id="${esc(h.id)}" data-h-m="${idx}" ${h.months[idx] ? 'checked' : ''} aria-label="${esc(h.title)} ${MONTHS[idx]}" />
+                </td>
+              `).join('')}
+              <td class="px-3 py-2 border-b text-right text-xs font-semibold num whitespace-nowrap" style="border-color: var(--ym-border);">${cnt}/12</td>
+            </tr>
+          `;
+        }).join('');
+
+        const monthRows = m.months.map(mo => {
+          const note = (state.monthRemarks[`${state.activeYear}-${mo.index}`] || '').trim();
+          return `
+            <tr>
+              <td class="px-4 py-2.5 border-b text-xs font-semibold whitespace-nowrap" style="border-color: var(--ym-border);">${mo.name}</td>
+              <td class="px-3 py-2.5 border-b text-xs num whitespace-nowrap" style="border-color: var(--ym-border);">${mo.done}/${mo.total} (${mo.pct}%)</td>
+              <td class="px-3 py-2.5 border-b text-xs font-bold num whitespace-nowrap" style="border-color: var(--ym-border);">${mo.totalPts} pts</td>
+              <td class="px-3 py-2.5 border-b text-xs" style="border-color: var(--ym-border);">
+                <span>${esc(mo.remark)}</span>
+                ${note ? `<div class="muted italic mt-0.5">“${esc(note)}”</div>` : ''}
+              </td>
+              <td class="px-4 py-2.5 border-b text-right" style="border-color: var(--ym-border);">
+                <button type="button" class="text-xs font-medium cursor-pointer hover:underline" style="color:var(--ym-primary);" data-m-note="${mo.index}">${note ? 'Edit' : 'Add note'}</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        el.innerHTML = `
+          <div class="space-y-5 fade-up">
+            <!-- Top Stats + Chart -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="card p-5 space-y-4">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-xs muted font-semibold uppercase tracking-wide">Score Breakdown</div>
+                    <div class="text-3xl font-bold num mt-1">${m.totalScore.toLocaleString()}</div>
+                    <div class="text-xs muted mt-0.5">${m.targetPct}% of ${m.annualTarget.toLocaleString()} pt target</div>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl num" style="background:var(--ym-primary-soft); color:var(--ym-primary);">${m.gradeInfo.grade}</div>
+                </div>
+                <div class="space-y-2 text-xs num">
+                  <div class="flex justify-between"><span class="muted">Completed tasks</span><strong>+${m.taskPoints}</strong></div>
+                  <div class="flex justify-between"><span class="muted">Achievement bonuses</span><strong style="color:var(--ym-success);">+${m.bonusPoints}</strong></div>
+                  <div class="flex justify-between"><span class="muted">Recurring habits</span><strong>+${m.habitPoints}</strong></div>
+                  <div class="flex justify-between"><span class="muted">Calendar days (${m.dailyChecksCount})</span><strong>+${m.dailyPoints}</strong></div>
+                </div>
+                <div class="pt-3 border-t space-y-2.5" style="border-color: var(--ym-border);">
+                  ${m.catStats.map(c => `
+                    <div>
+                      <div class="flex justify-between text-xs mb-1"><span>${c.label}</span><span class="num muted">${c.done}/${c.total}</span></div>
+                      <div class="p-track"><div class="p-fill" style="width:${c.pct}%; background:${c.color};"></div></div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="lg:col-span-2 card p-5 flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h2 class="text-sm font-bold">Monthly Points (${state.activeYear})</h2>
+                    <p class="text-xs muted">Tasks, habits, and calendar checkmarks combined.</p>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs muted">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--ym-primary);"></span> Active</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--ym-success);"></span> 100% month</span>
+                  </div>
+                </div>
+                <div class="w-full overflow-x-auto thin-scroll">
+                  <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px] h-auto" role="img" aria-label="Monthly points bar chart">${grid}${bars}</svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recurring Habits Matrix -->
+            <div class="card overflow-hidden">
+              <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--ym-border);">
+                <div>
+                  <h2 class="text-sm font-bold">Recurring Habits Matrix</h2>
+                  <p class="text-xs muted">Check off monthly habits across the year (+10 pts each by default).</p>
+                </div>
+                <button type="button" id="btn-add-habit" class="btn-ghost h-8 px-3 text-xs">+ Add habit</button>
+              </div>
+              <div class="overflow-x-auto thin-scroll">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr style="background: var(--ym-surface);">
+                      <th class="px-4 py-2 text-xs font-semibold muted sticky left-0 z-10 border-b" style="background: var(--ym-surface); border-color: var(--ym-border);">Habit</th>
+                      ${MONTHS_SHORT.map(ms => `<th class="px-1 py-2 text-center text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">${ms}</th>`).join('')}
+                      <th class="px-3 py-2 text-right text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>${habitRows || `<tr><td colspan="14" class="p-6 text-center text-xs muted">No habits yet.</td></tr>`}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Month Remarks Log -->
+            <div class="card overflow-hidden">
+              <div class="px-5 py-3.5 border-b" style="border-color: var(--ym-border);">
+                <h2 class="text-sm font-bold">Monthly Remarks &amp; Reflections</h2>
+              </div>
+              <div class="overflow-x-auto thin-scroll">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr style="background: var(--ym-surface);">
+                      <th class="px-4 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Month</th>
+                      <th class="px-3 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Completion</th>
+                      <th class="px-3 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Score</th>
+                      <th class="px-3 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Remark</th>
+                      <th class="px-4 py-2 border-b" style="border-color: var(--ym-border);"></th>
+                    </tr>
+                  </thead>
+                  <tbody>${monthRows}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-add-habit').addEventListener('click', () => openHabitModal(null));
+        el.querySelectorAll('[data-edit-habit]').forEach(b => b.addEventListener('click', () => openHabitModal(b.dataset.editHabit)));
+        el.querySelectorAll('[data-h-id]').forEach(cb => cb.addEventListener('change', (e) => {
+          const h = state.habits.find(x => x.id === cb.dataset.hId);
+          if (!h) return;
+          pushUndo();
+          h.months[Number(cb.dataset.hM)] = e.target.checked;
+          saveState();
+          if (e.target.checked) showToast(`+${h.pointsPerMonth} pts`, `${h.title} (${MONTHS_SHORT[Number(cb.dataset.hM)]})`, 'success');
+          celebrateChanges();
+          renderAll();
+        }));
+        el.querySelectorAll('[data-m-note]').forEach(b => b.addEventListener('click', () => openMonthNoteModal(Number(b.dataset.mNote))));
+      }
+
+      /* ---------------- Modals ---------------- */
+      function openModal(html) {
+        const box = document.getElementById('modal-box');
+        box.innerHTML = html;
+        document.getElementById('modal-root').classList.remove('hidden');
+        const first = box.querySelector('input, textarea, select');
+        if (first) setTimeout(() => first.focus(), 40);
+      }
+      function closeModal() {
+        document.getElementById('modal-root').classList.add('hidden');
+        document.getElementById('modal-box').innerHTML = '';
+      }
+
+      function openTaskModal(id = null) {
+        const ex = id ? state.tasks.find(t => t.id === id) : null;
+        const t = ex || { title:'', month: state.activeYear === TODAY.getFullYear() ? TODAY.getMonth() : 0, day:'', category:'Personal', points:20, done:false, remark:'' };
+        openModal(`
+          <form id="m-task" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">${ex ? 'Edit Task' : 'New Task'}</h2>
+              <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Task title</label>
+              <input id="mt-title" type="text" required value="${esc(t.title)}" placeholder="e.g. Finish annual report" class="ym-input" />
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="col-span-2">
+                <label class="block text-xs font-medium mb-1">Month</label>
+                <select id="mt-month" class="ym-select">${MONTHS.map((nm,i) => `<option value="${i}" ${t.month===i?'selected':''}>${nm}</option>`).join('')}</select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Day</label>
+                <input id="mt-day" type="number" min="1" max="31" value="${t.day||''}" placeholder="Opt." class="ym-input num" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Points</label>
+                <input id="mt-pts" type="number" min="1" max="500" value="${t.points}" class="ym-input num" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-medium mb-1">Category</label>
+                <select id="mt-cat" class="ym-select">${CATEGORIES.map(c => `<option value="${c.id}" ${t.category===c.id?'selected':''}>${c.label}</option>`).join('')}</select>
+              </div>
+              <label class="flex items-center gap-2 h-[37px] px-3 rounded-lg border cursor-pointer text-xs font-medium" style="border-color:var(--ym-border); background:var(--ym-bg);">
+                <input id="mt-done" type="checkbox" class="ym-check" ${t.done?'checked':''} /> Completed
+              </label>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Remark / note</label>
+              <textarea id="mt-remark" rows="2" placeholder="Optional takeaway or result..." class="ym-textarea">${esc(t.remark||'')}</textarea>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--ym-border);">
+              ${ex ? `<button type="button" id="mt-del" class="text-xs font-medium cursor-pointer" style="color:var(--ym-danger);">Delete</button>` : '<span></span>'}
+              <div class="flex gap-2">
+                <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
+                <button type="submit" class="btn-primary h-8 px-4 text-xs">${ex ? 'Save' : 'Add task'}</button>
+              </div>
+            </div>
+          </form>
+        `);
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        const del = document.getElementById('mt-del');
+        if (del) del.addEventListener('click', () => {
+          pushUndo();
+          state.tasks = state.tasks.filter(x => x.id !== ex.id);
+          saveState(); closeModal(); renderAll(); showToast('Task removed', ex.title, 'muted');
+        });
+        document.getElementById('m-task').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('mt-title').value.trim();
+          if (!title) return;
+          const month = Number(document.getElementById('mt-month').value);
+          const dayRaw = document.getElementById('mt-day').value.trim();
+          const day = dayRaw ? Math.max(1, Math.min(daysInMonth(state.activeYear, month), Number(dayRaw))) : null;
+          const points = Math.max(1, Math.min(500, Number(document.getElementById('mt-pts').value) || 15));
+          const category = document.getElementById('mt-cat').value;
+          const done = document.getElementById('mt-done').checked;
+          const remark = document.getElementById('mt-remark').value.trim();
+          pushUndo();
+          if (ex) {
+            const was = ex.done;
+            Object.assign(ex, { title, month, day, points, category, done, remark });
+            if (!was && done) showToast(`+${points} pts earned`, title, 'success');
+          } else {
+            state.tasks.push({ id: uid('t'), year: state.activeYear, month, day, title, category, points, done, remark });
+            showToast(`Added to ${MONTHS[month]}`, `${title} · ${points} pts`, 'primary');
+          }
+          saveState(); closeModal(); celebrateChanges(); renderAll();
+        });
+      }
+
+      function openRivalModal(id = null) {
+        const ex = id ? state.rivals.find(r => r.id === id) : null;
+        const r = ex || { name:'', tag:'Challenger', score:1350, donePct:72, streak:6, note:'', color:'#0F6E56' };
+        openModal(`
+          <form id="m-rival" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">${ex ? 'Edit Rival' : 'Add Rival to Compete With'}</h2>
+              <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Name</label>
+              <input id="mr-name" type="text" required value="${esc(r.name)}" placeholder="e.g. Siddharth or Pace Bot" class="ym-input" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Current score (pts)</label>
+                <input id="mr-score" type="number" min="0" max="50000" required value="${r.score}" class="ym-input num" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Label / style</label>
+                <input id="mr-tag" type="text" value="${esc(r.tag)}" placeholder="e.g. Target Pace" class="ym-input" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Completion %</label>
+                <input id="mr-pct" type="number" min="0" max="100" value="${r.donePct}" class="ym-input num" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Streak</label>
+                <input id="mr-streak" type="number" min="0" max="365" value="${r.streak}" class="ym-input num" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Status note</label>
+              <input id="mr-note" type="text" value="${esc(r.note)}" placeholder="e.g. Checking off 3 goals every week" class="ym-input" />
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--ym-border);">
+              ${ex ? `<button type="button" id="mr-del" class="text-xs font-medium cursor-pointer" style="color:var(--ym-danger);">Remove</button>` : '<span></span>'}
+              <div class="flex gap-2">
+                <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
+                <button type="submit" class="btn-primary h-8 px-4 text-xs">${ex ? 'Save' : 'Add rival'}</button>
+              </div>
+            </div>
+          </form>
+        `);
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        const del = document.getElementById('mr-del');
+        if (del) del.addEventListener('click', () => {
+          pushUndo();
+          state.rivals = state.rivals.filter(x => x.id !== ex.id);
+          saveState(); closeModal(); syncBaselines(); renderAll(); showToast('Rival removed', ex.name, 'muted');
+        });
+        document.getElementById('m-rival').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('mr-name').value.trim();
+          if (!name) return;
+          const payload = {
+            name,
+            score: Math.max(0, Number(document.getElementById('mr-score').value) || 0),
+            tag: document.getElementById('mr-tag').value.trim() || 'Challenger',
+            donePct: Math.max(0, Math.min(100, Number(document.getElementById('mr-pct').value) || 0)),
+            streak: Math.max(0, Number(document.getElementById('mr-streak').value) || 0),
+            note: document.getElementById('mr-note').value.trim() || 'Competing in the annual league'
+          };
+          pushUndo();
+          if (ex) Object.assign(ex, payload);
+          else {
+            const palette = ['#0F6E56','#C87D0A','#2563EB','#CF5C36','#0891B2'];
+            state.rivals.push({ id: uid('r'), color: palette[state.rivals.length % palette.length], ...payload });
+          }
+          saveState(); closeModal(); syncBaselines(); renderAll();
+          showToast(ex ? 'Rival updated' : 'New rival added!', name, 'primary');
+        });
+      }
+
+      function openProfileModal() {
+        openModal(`
+          <form id="m-prof" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">Your Profile &amp; Scoring Target</h2>
+              <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Display name on Leaderboard</label>
+              <input id="mp-name" type="text" required value="${esc(state.userName)}" class="ym-input" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Annual point target</label>
+                <input id="mp-target" type="number" min="100" max="50000" step="50" value="${state.settings.annualTarget}" class="ym-input num" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Points per day check</label>
+                <input id="mp-day" type="number" min="1" max="100" value="${state.settings.dailyPointValue}" class="ym-input num" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t" style="border-color:var(--ym-border);">
+              <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
+              <button type="submit" class="btn-primary h-8 px-4 text-xs">Save profile</button>
+            </div>
+          </form>
+        `);
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        document.getElementById('m-prof').addEventListener('submit', (e) => {
+          e.preventDefault();
+          pushUndo();
+          state.userName = document.getElementById('mp-name').value.trim() || 'You';
+          state.settings.annualTarget = Math.max(100, Number(document.getElementById('mp-target').value) || 2000);
+          state.settings.dailyPointValue = Math.max(1, Number(document.getElementById('mp-day').value) || 5);
+          saveState(); closeModal(); renderAll(); showToast('Profile saved', '', 'success');
+        });
+      }
+
+      function openHabitModal(id = null) {
+        const ex = id ? state.habits.find(h => h.id === id) : null;
+        const h = ex || { title:'', category:'Health', pointsPerMonth:10 };
+        openModal(`
+          <form id="m-hab" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">${ex ? 'Edit Habit' : 'New Recurring Habit'}</h2>
+              <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Habit name</label>
+              <input id="mh-title" type="text" required value="${esc(h.title)}" placeholder="e.g. Monthly savings check" class="ym-input" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Category</label>
+                <select id="mh-cat" class="ym-select">${CATEGORIES.map(c => `<option value="${c.id}" ${h.category===c.id?'selected':''}>${c.label}</option>`).join('')}</select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Pts / month</label>
+                <input id="mh-pts" type="number" min="1" max="100" value="${h.pointsPerMonth}" class="ym-input num" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--ym-border);">
+              ${ex ? `<button type="button" id="mh-del" class="text-xs font-medium cursor-pointer" style="color:var(--ym-danger);">Delete</button>` : '<span></span>'}
+              <div class="flex gap-2">
+                <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
+                <button type="submit" class="btn-primary h-8 px-4 text-xs">${ex ? 'Save' : 'Add habit'}</button>
+              </div>
+            </div>
+          </form>
+        `);
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        const del = document.getElementById('mh-del');
+        if (del) del.addEventListener('click', () => {
+          pushUndo(); state.habits = state.habits.filter(x => x.id !== ex.id);
+          saveState(); closeModal(); renderAll();
+        });
+        document.getElementById('m-hab').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('mh-title').value.trim();
+          if (!title) return;
+          pushUndo();
+          if (ex) {
+            ex.title = title;
+            ex.category = document.getElementById('mh-cat').value;
+            ex.pointsPerMonth = Math.max(1, Number(document.getElementById('mh-pts').value) || 10);
+          } else {
+            state.habits.push({ id: uid('h'), year: state.activeYear, title, category: document.getElementById('mh-cat').value, pointsPerMonth: Math.max(1, Number(document.getElementById('mh-pts').value) || 10), months: Array(12).fill(false) });
+          }
+          saveState(); closeModal(); renderAll();
+        });
+      }
+
+      function openMonthNoteModal(mIdx) {
+        const key = `${state.activeYear}-${mIdx}`;
+        openModal(`
+          <form id="m-note" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">${MONTHS[mIdx]} ${state.activeYear} Reflection</h2>
+              <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
+            </div>
+            <textarea id="mn-text" rows="4" class="ym-textarea" placeholder="Write a quick note about this month...">${esc(state.monthRemarks[key] || '')}</textarea>
+            <div class="flex justify-end gap-2 pt-2 border-t" style="border-color:var(--ym-border);">
+              <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
+              <button type="submit" class="btn-primary h-8 px-4 text-xs">Save note</button>
+            </div>
+          </form>
+        `);
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        document.getElementById('m-note').addEventListener('submit', (e) => {
+          e.preventDefault();
+          pushUndo();
+          const v = document.getElementById('mn-text').value.trim();
+          if (v) state.monthRemarks[key] = v; else delete state.monthRemarks[key];
+          saveState(); closeModal(); renderAll();
+        });
+      }
+
+      function openAchievementModal() {
+        openModal(`
+          <form id="m-ach" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">Custom Achievement</h2>
+              <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
+            </div>
+            <div><label class="block text-xs font-medium mb-1">Title</label><input id="ma-title" type="text" required placeholder="e.g. Marathon Finisher" class="ym-input" /></div>
+            <div><label class="block text-xs font-medium mb-1">Description</label><input id="ma-desc" type="text" required placeholder="e.g. Finish 25 tasks this year" class="ym-input" /></div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="col-span-2">
+                <label class="block text-xs font-medium mb-1">Metric</label>
+                <select id="ma-type" class="ym-select">
+                  <option value="tasks_done">Tasks done</option>
+                  <option value="total_task_points">Task points</option>
+                  <option value="perfect_months">Perfect months</option>
+                  <option value="daily_checks">Calendar days</option>
+                  <option value="best_habit_months">Habit months</option>
+                </select>
+              </div>
+              <div><label class="block text-xs font-medium mb-1">Target</label><input id="ma-target" type="number" min="1" value="25" class="ym-input num" /></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div><label class="block text-xs font-medium mb-1">Bonus</label><input id="ma-bonus" type="number" min="5" max="1000" value="50" class="ym-input num" /></div>
+              <div class="col-span-2"><label class="block text-xs font-medium mb-1">Unlocked remark</label><input id="ma-rem" type="text" required placeholder="Shown when achieved" class="ym-input" /></div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t" style="border-color:var(--ym-border);">
+              <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
+              <button type="submit" class="btn-primary h-8 px-4 text-xs">Create</button>
+            </div>
+          </form>
+        `);
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        document.getElementById('m-ach').addEventListener('submit', (e) => {
+          e.preventDefault();
+          pushUndo();
+          state.achievements.push({
+            id: uid('ach'),
+            title: document.getElementById('ma-title').value.trim(),
+            desc: document.getElementById('ma-desc').value.trim(),
+            type: document.getElementById('ma-type').value,
+            target: Math.max(1, Number(document.getElementById('ma-target').value) || 1),
+            bonus: Math.max(5, Number(document.getElementById('ma-bonus').value) || 50),
+            remark: document.getElementById('ma-rem').value.trim(),
+            builtin: false
+          });
+          saveState(); closeModal(); celebrateChanges(); renderAll();
+        });
+      }
+
+      /* ---------------- Master Render ---------------- */
+      function renderAll() {
+        document.getElementById('year-label').textContent = state.activeYear;
+        const m = computeMetrics(state.activeYear);
+        renderHero(m);
+
+        ['checklist','calendar','leaderboard','score'].forEach(v => {
+          document.getElementById(`nav-${v}`).classList.toggle('active', state.activeView === v);
+          document.getElementById(`view-${v}`).classList.toggle('hidden', state.activeView !== v);
+        });
+
+        if (state.activeView === 'checklist') renderChecklist(m);
+        else if (state.activeView === 'calendar') renderCalendar(m);
+        else if (state.activeView === 'leaderboard') renderLeaderboard(m);
+        else renderScore(m);
+      }
+
+      /* ---------------- Global Events ---------------- */
+      document.getElementById('year-prev').addEventListener('click', () => { state.activeYear = Math.max(2020, state.activeYear - 1); saveState(); syncBaselines(); renderAll(); });
+      document.getElementById('year-next').addEventListener('click', () => { state.activeYear = Math.min(2035, state.activeYear + 1); saveState(); syncBaselines(); renderAll(); });
+      ['checklist','calendar','leaderboard','score'].forEach(v => {
+        document.getElementById(`nav-${v}`).addEventListener('click', () => { state.activeView = v; saveState(); renderAll(); });
+      });
+      document.querySelectorAll('[data-theme-pick]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themePick)));
+      document.getElementById('btn-add').addEventListener('click', () => openTaskModal(null));
+      document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+
+      // More menu
+      const moreBtn = document.getElementById('btn-more');
+      const moreMenu = document.getElementById('more-menu');
+      moreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const hid = moreMenu.classList.toggle('hidden');
+        moreBtn.setAttribute('aria-expanded', String(!hid));
+      });
+      document.addEventListener('click', (e) => {
+        if (!moreMenu.contains(e.target) && e.target !== moreBtn) { moreMenu.classList.add('hidden'); moreBtn.setAttribute('aria-expanded','false'); }
+      });
+
+      document.getElementById('menu-undo').addEventListener('click', () => { moreMenu.classList.add('hidden'); performUndo(); });
+      document.getElementById('menu-profile').addEventListener('click', () => { moreMenu.classList.add('hidden'); openProfileModal(); });
+      document.getElementById('menu-export').addEventListener('click', () => {
+        moreMenu.classList.add('hidden');
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `yearmark-${state.activeYear}.json`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Backup exported', `yearmark-${state.activeYear}.json`, 'success');
+      });
+      document.getElementById('menu-import').addEventListener('change', (e) => {
+        moreMenu.classList.add('hidden');
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(String(r.result));
+            if (!p || !Array.isArray(p.tasks)) throw new Error('Invalid file');
+            pushUndo(); state = hydrateState(p); applyTheme(state.theme); saveState(); syncBaselines(); renderAll();
+            showToast('Backup imported', `${state.tasks.length} tasks loaded`, 'success');
+          } catch { showToast('Import failed', 'Invalid Yearmark backup JSON.', 'muted'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('menu-demo').addEventListener('click', () => {
+        moreMenu.classList.add('hidden'); pushUndo();
+        const th = state.theme;
+        state = buildSeed(); applyTheme(th); saveState(); syncBaselines(); renderAll();
+        showToast('Sample year restored', '2026 demo goals & rivals loaded', 'primary');
+      });
+      document.getElementById('menu-clear').addEventListener('click', () => {
+        moreMenu.classList.add('hidden'); pushUndo();
+        const y = state.activeYear;
+        state.tasks = state.tasks.filter(t => t.year !== y);
+        state.habits = state.habits.filter(h => h.year !== y);
+        Object.keys(state.dailyChecks).forEach(k => { if (k.startsWith(`${y}-`)) delete state.dailyChecks[k]; });
+        Object.keys(state.monthRemarks).forEach(k => { if (k.startsWith(`${y}-`)) delete state.monthRemarks[k]; });
+        saveState(); syncBaselines(); renderAll();
+        showToast(`Cleared ${y}`, 'Use Menu → Undo to restore.', 'muted');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeModal(); moreMenu.classList.add('hidden'); }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) {
+          e.preventDefault(); performUndo();
+        }
+      });
+
+      /* ---------------- Boot ---------------- */
+      document.getElementById('menu-undo').disabled = true;
+      applyTheme(state.theme);
+      syncBaselines();
+      renderAll();
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
