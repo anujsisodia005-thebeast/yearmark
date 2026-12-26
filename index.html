@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yearmark — Annual Checklist, Calendar &amp; Leaderboard</title>
-  <meta name="description" content="A calm, beautifully organized full-year to-do board and calendar with checkboxes, a live competitive leaderboard, scores, grades, and achievement remarks." />
+  <title>Yearmark — Daily To-Do, Monthly Goals &amp; Leaderboard</title>
+  <meta name="description" content="A beginner-friendly daily to-do planner and full-year monthly goals board with calendar checkboxes, recurring habits, remarks, scores, and a live competitive leaderboard." />
   <meta name="theme-color" content="#0F6E56" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Yearmark" />
@@ -20,7 +20,7 @@
       --ym-card: #FFFFFF;
       --ym-surface: #EFECE3;
       --ym-surface-hover: #E7E2D6;
-      --ym-header: rgba(245, 241, 232, 0.88);
+      --ym-header: rgba(245, 241, 232, 0.90);
       --ym-border: #E2DBD0;
       --ym-border-strong: #CEC5B6;
       --ym-fg: #1C2520;
@@ -31,7 +31,7 @@
       --ym-primary-fg: #FFFFFF;
       --ym-primary-soft: rgba(15, 110, 86, 0.10);
       --ym-gold: #C87D0A;
-      --ym-gold-soft: rgba(200, 125, 10, 0.12);
+      --ym-gold-soft: rgba(200, 125, 10, 0.13);
       --ym-coral: #CF5C36;
       --ym-coral-soft: rgba(207, 92, 54, 0.12);
       --ym-success: #15803D;
@@ -54,7 +54,7 @@
       --ym-card: #FFFFFF;
       --ym-surface: #E4ECF4;
       --ym-surface-hover: #D8E3EE;
-      --ym-header: rgba(238, 243, 248, 0.88);
+      --ym-header: rgba(238, 243, 248, 0.90);
       --ym-border: #D2DCE8;
       --ym-border-strong: #B8C8DA;
       --ym-fg: #132233;
@@ -88,7 +88,7 @@
       --ym-card: #1A2321;
       --ym-surface: #222D2B;
       --ym-surface-hover: #2A3835;
-      --ym-header: rgba(18, 24, 23, 0.88);
+      --ym-header: rgba(18, 24, 23, 0.90);
       --ym-border: #2C3936;
       --ym-border-strong: #3B4C48;
       --ym-fg: #EEF3F1;
@@ -130,7 +130,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Core Surfaces */
     .card {
       background: var(--ym-card);
       border: 1px solid var(--ym-border);
@@ -179,7 +178,7 @@
       color: var(--ym-muted);
       font-size: 13px;
       font-weight: 500;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
@@ -196,7 +195,6 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
 
-    /* Segmented sub-control */
     .seg {
       background: var(--ym-surface);
       border: 1px solid var(--ym-border);
@@ -225,13 +223,13 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.07);
     }
 
-    /* Custom Animated Checkbox */
+    /* Animated Checkbox */
     .ym-check {
       appearance: none;
       -webkit-appearance: none;
-      width: 19px;
-      height: 19px;
-      min-width: 19px;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
       border-radius: 6px;
       border: 1.75px solid var(--ym-border-strong);
       background: var(--ym-card);
@@ -241,10 +239,7 @@
       margin: 0;
       transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .ym-check:hover {
-      border-color: var(--ym-primary);
-      background: var(--ym-primary-soft);
-    }
+    .ym-check:hover { border-color: var(--ym-primary); background: var(--ym-primary-soft); }
     .ym-check:active { transform: scale(0.86); }
     .ym-check:focus-visible { outline: 2px solid var(--ym-primary); outline-offset: 2px; }
     .ym-check::before {
@@ -256,28 +251,45 @@
       background-color: var(--ym-primary-fg);
       clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     }
-    .ym-check:checked {
-      background: var(--ym-primary);
-      border-color: var(--ym-primary);
-    }
+    .ym-check:checked { background: var(--ym-primary); border-color: var(--ym-primary); }
     .ym-check:checked::before { transform: scale(1); }
 
-    /* Task Row — Clean & Calm */
     .task-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 10px;
       transition: background-color 0.14s ease;
     }
     .task-item:hover { background: var(--ym-surface); }
-    .task-item.done .task-text {
-      text-decoration: line-through;
-      color: var(--ym-muted);
+    .task-item.done .task-text { text-decoration: line-through; color: var(--ym-muted); }
+
+    /* Daily Columns Layout */
+    .daily-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .daily-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .daily-week-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scroll-snap-type: x proximity;
+      align-items: flex-start;
+    }
+    .daily-week-scroll > section {
+      flex: 0 0 290px;
+      width: 290px;
+      scroll-snap-align: start;
     }
 
-    /* Month Grid */
+    /* Monthly Grid */
     .months-grid {
       display: grid;
       grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -294,7 +306,6 @@
     @media (min-width: 1360px) {
       .months-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
-
     .months-scroll {
       display: flex;
       gap: 16px;
@@ -309,7 +320,7 @@
       scroll-snap-align: start;
     }
 
-    /* Calendar Day Checkbox */
+    /* Calendar Day Cell */
     .cal-day {
       height: 34px;
       border-radius: 8px;
@@ -341,7 +352,26 @@
       box-shadow: inset 0 0 0 2px var(--ym-card), 0 0 0 1.5px var(--ym-gold);
     }
 
-    /* Inputs */
+    /* Difficulty Chips */
+    .chip-btn {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--ym-border);
+      background: var(--ym-card);
+      color: var(--ym-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .chip-btn:hover { border-color: var(--ym-border-strong); color: var(--ym-fg); }
+    .chip-btn.active {
+      background: var(--ym-primary-soft);
+      border-color: color-mix(in srgb, var(--ym-primary) 45%, var(--ym-border));
+      color: var(--ym-primary);
+      font-weight: 600;
+    }
+
     .ym-input, .ym-select, .ym-textarea {
       background: var(--ym-bg);
       color: var(--ym-fg);
@@ -359,7 +389,6 @@
       box-shadow: 0 0 0 3px var(--ym-primary-soft);
     }
 
-    /* Progress bar */
     .p-track {
       height: 6px;
       background: var(--ym-surface);
@@ -372,12 +401,10 @@
       transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Scrollbars */
     .thin-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
     .thin-scroll::-webkit-scrollbar-thumb { background: var(--ym-border-strong); border-radius: 999px; }
 
-    /* Theme Swatch Dot */
     .swatch {
       width: 20px;
       height: 20px;
@@ -389,18 +416,14 @@
     .swatch:hover { transform: scale(1.12); }
     .swatch.active { box-shadow: 0 0 0 2px var(--ym-card), 0 0 0 4px var(--ym-primary); }
 
-    /* Leader highlight row */
     .leader-you {
       background: var(--ym-primary-soft) !important;
       border-color: color-mix(in srgb, var(--ym-primary) 35%, var(--ym-border)) !important;
     }
-
-    /* Podium card accents */
     .podium-1 { border-color: color-mix(in srgb, var(--ym-gold) 45%, var(--ym-border)); background: linear-gradient(180deg, var(--ym-gold-soft) 0%, var(--ym-card) 62%); }
     .podium-2 { background: linear-gradient(180deg, var(--ym-surface) 0%, var(--ym-card) 62%); }
     .podium-3 { background: linear-gradient(180deg, var(--ym-coral-soft) 0%, var(--ym-card) 62%); }
 
-    /* Animations */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -412,19 +435,14 @@
     }
     .toast-in { animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .num { font-variant-numeric: tabular-nums; }
-
-    /* Subtle text helpers */
     .muted { color: var(--ym-muted); }
-    .accent { color: var(--ym-primary); }
-    .gold { color: var(--ym-gold); }
-    .coral { color: var(--ym-coral); }
   </style>
 </head>
 <body>
 
   <!-- Clean Single-Line Top Bar -->
   <header class="sticky top-0 z-30 border-b" style="background: var(--ym-header); border-color: var(--ym-border); backdrop-filter: blur(12px);">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-auto py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand + Year -->
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: var(--ym-primary); color: var(--ym-primary-fg); box-shadow: 0 3px 10px -2px var(--ym-primary-soft);">
@@ -445,20 +463,20 @@
         </div>
       </div>
 
-      <!-- Focused 4-Tab Navigation -->
-      <nav class="nav-rail order-3 md:order-2 w-full md:w-auto overflow-x-auto thin-scroll justify-between md:justify-start" aria-label="Primary navigation">
-        <button class="nav-tab active flex-1 md:flex-none justify-center" data-view="checklist" id="nav-checklist">Checklist</button>
-        <button class="nav-tab flex-1 md:flex-none justify-center" data-view="calendar" id="nav-calendar">Calendar</button>
-        <button class="nav-tab flex-1 md:flex-none justify-center" data-view="leaderboard" id="nav-leaderboard">
-          <span>Leaderboard</span>
+      <!-- Focused 5-Tab Navigation (Daily FIRST!) -->
+      <nav class="nav-rail order-3 lg:order-2 w-full lg:w-auto overflow-x-auto thin-scroll justify-between lg:justify-start" aria-label="Primary navigation">
+        <button class="nav-tab active flex-1 lg:flex-none justify-center" data-view="daily" id="nav-daily">Daily</button>
+        <button class="nav-tab flex-1 lg:flex-none justify-center" data-view="monthly" id="nav-monthly">Monthly</button>
+        <button class="nav-tab flex-1 lg:flex-none justify-center" data-view="calendar" id="nav-calendar">Calendar</button>
+        <button class="nav-tab flex-1 lg:flex-none justify-center" data-view="leaderboard" id="nav-leaderboard">
+          <span>Leaders</span>
           <span id="nav-rank-pill" class="text-xs px-1.5 py-0.5 rounded-full num font-semibold" style="background: var(--ym-gold-soft); color: var(--ym-gold);">#2</span>
         </button>
-        <button class="nav-tab flex-1 md:flex-none justify-center" data-view="score" id="nav-score">Scorecard</button>
+        <button class="nav-tab flex-1 lg:flex-none justify-center" data-view="score" id="nav-score">Score</button>
       </nav>
 
-      <!-- Right Controls: Theme Swatches + Menu + Primary Add -->
-      <div class="flex items-center gap-2 order-2 md:order-3">
-        <!-- Theme Picker -->
+      <!-- Right Controls: Theme + Menu + Add -->
+      <div class="flex items-center gap-2 order-2 lg:order-3">
         <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border" style="background: var(--ym-card); border-color: var(--ym-border);" role="group" aria-label="Theme switcher">
           <button class="swatch active" data-theme-pick="linen" title="Warm Linen &amp; Emerald" aria-label="Linen Emerald theme" style="background: linear-gradient(135deg, #F5F1E8 50%, #0F6E56 50%);"></button>
           <button class="swatch" data-theme-pick="ocean" title="Ocean Mist" aria-label="Ocean Mist theme" style="background: linear-gradient(135deg, #EEF3F8 50%, #1D4ED8 50%);"></button>
@@ -474,9 +492,7 @@
               <span>Undo last change</span>
               <span class="muted">Ctrl+Z</span>
             </button>
-            <button id="menu-profile" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] flex items-center gap-2 cursor-pointer">
-              Edit my name &amp; goal
-            </button>
+            <button id="menu-profile" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer">Edit my name &amp; goal</button>
             <div class="sm:hidden px-3 py-2 border-t border-b my-1 flex items-center justify-between" style="border-color: var(--ym-border);">
               <span class="text-xs muted">Theme</span>
               <div class="flex items-center gap-2">
@@ -490,14 +506,14 @@
             <label for="menu-import" class="block w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer">Import JSON backup</label>
             <input id="menu-import" type="file" accept="application/json,.json" class="hidden" />
             <div class="my-1 border-t" style="border-color: var(--ym-border);"></div>
-            <button id="menu-demo" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer">Restore sample year</button>
+            <button id="menu-demo" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer">Restore sample data</button>
             <button id="menu-clear" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--ym-surface)] cursor-pointer" style="color: var(--ym-danger);">Clear this year to blank</button>
           </div>
         </div>
 
         <button id="btn-add" class="btn-primary h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Add task</span>
+          <span>Add</span>
         </button>
       </div>
     </div>
@@ -505,11 +521,10 @@
 
   <!-- Main Content -->
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
-    <!-- Single Calm Overview Banner (Your Score + Leader to Beat) -->
     <section id="hero-strip"></section>
 
-    <!-- Active View Container -->
-    <section id="view-checklist"></section>
+    <section id="view-daily"></section>
+    <section id="view-monthly" class="hidden"></section>
     <section id="view-calendar" class="hidden"></section>
     <section id="view-leaderboard" class="hidden"></section>
     <section id="view-score" class="hidden"></section>
@@ -528,12 +543,26 @@
     (() => {
       'use strict';
 
-      const STORAGE_KEY = 'yearmark_state_v2';
-      const LEGACY_KEY = 'yearmark_state_v1';
+      const STORAGE_KEY = 'yearmark_state_v3';
+      const LEGACY_KEYS = ['yearmark_state_v2', 'yearmark_state_v1'];
       const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
       const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      const WEEKDAYS = ['S','M','T','W','T','F','S'];
-      const TODAY = new Date(2026, 11, 24); // Dec 24, 2026
+      const WEEKDAYS_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const WEEKDAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const WEEKDAYS_1 = ['S','M','T','W','T','F','S'];
+
+      // Dynamic real local date so "Today" and "Tomorrow" always stay accurate!
+      const _now = new Date();
+      const TODAY = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate());
+
+      const STARTER_IDEAS = [
+        { title: 'Drink 2L of water', points: 5, category: 'Health' },
+        { title: '30 min walk or workout', points: 10, category: 'Health' },
+        { title: 'Finish #1 priority task', points: 20, category: 'Work' },
+        { title: 'Read 20 pages', points: 10, category: 'Learning' },
+        { title: 'Log today’s expenses', points: 5, category: 'Finance' },
+        { title: 'Write tomorrow’s top 3', points: 5, category: 'Personal' }
+      ];
 
       const CATEGORIES = [
         { id: 'Work', label: 'Work', color: 'var(--ym-cat-1)' },
@@ -544,48 +573,66 @@
       ];
 
       const DEFAULT_ACHIEVEMENTS = [
-        { id: 'ach_first', title: 'First Checkmark', desc: 'Complete your first task of the year.', type: 'tasks_done', target: 1, bonus: 15, remark: 'Every great streak begins with one step.', builtin: true },
-        { id: 'ach_five', title: 'Momentum Builder', desc: 'Complete 5 tasks across the year.', type: 'tasks_done', target: 5, bonus: 25, remark: 'Consistency is starting to stick.', builtin: true },
-        { id: 'ach_fifteen', title: 'Steady Finisher', desc: 'Complete 15 tasks across the year.', type: 'tasks_done', target: 15, bonus: 50, remark: 'Reliable execution month after month.', builtin: true },
-        { id: 'ach_perfect_1', title: 'Perfect Month', desc: 'Complete 100% of tasks in any month.', type: 'perfect_months', target: 1, bonus: 60, remark: 'Spotless execution for an entire month.', builtin: true },
+        { id: 'ach_planner', title: 'Next-Day Planner', desc: 'Add at least 1 task for tomorrow.', type: 'tomorrow_planned', target: 1, bonus: 15, remark: 'Planning ahead makes tomorrow effortless!', builtin: true },
+        { id: 'ach_perfect_day', title: 'Perfect Day', desc: 'Finish 100% of tasks on any day (2+ tasks).', type: 'perfect_days', target: 1, bonus: 30, remark: 'Spotless day! You nailed your plan.', builtin: true },
+        { id: 'ach_first', title: 'First Checkmark', desc: 'Complete your first goal or daily task.', type: 'all_done', target: 1, bonus: 15, remark: 'Every great streak begins with one step.', builtin: true },
+        { id: 'ach_five', title: 'Momentum Builder', desc: 'Complete 5 tasks across the year.', type: 'all_done', target: 5, bonus: 25, remark: 'Consistency is starting to stick.', builtin: true },
+        { id: 'ach_twenty', title: 'Steady Finisher', desc: 'Complete 20 tasks across the year.', type: 'all_done', target: 20, bonus: 50, remark: 'Reliable execution day after day.', builtin: true },
+        { id: 'ach_perfect_1', title: 'Perfect Month', desc: 'Complete 100% of goals in any month.', type: 'perfect_months', target: 1, bonus: 60, remark: 'Spotless execution for an entire month.', builtin: true },
         { id: 'ach_perfect_3', title: 'Triple Crown', desc: 'Achieve 3 perfect months (100%).', type: 'perfect_months', target: 3, bonus: 110, remark: 'Three spotless months puts you among the leaders.', builtin: true },
         { id: 'ach_quarter', title: 'Quarter Champion', desc: 'Reach ≥80% completion in any quarter.', type: 'strong_quarters', target: 1, bonus: 75, remark: 'Sustained excellence across three straight months.', builtin: true },
-        { id: 'ach_all_year', title: 'All-Year Streak', desc: 'Finish at least 1 task in all 12 months.', type: 'active_months', target: 12, bonus: 140, remark: 'True staying power from January to December.', builtin: true },
+        { id: 'ach_all_year', title: 'All-Year Streak', desc: 'Finish at least 1 goal in all 12 months.', type: 'active_months', target: 12, bonus: 140, remark: 'True staying power from January to December.', builtin: true },
         { id: 'ach_balanced', title: 'Well-Rounded', desc: 'Complete tasks in all 5 categories.', type: 'categories_done', target: 5, bonus: 50, remark: 'Balanced progress across every area of life.', builtin: true },
         { id: 'ach_habit_6', title: 'Habit Master', desc: 'Check off a recurring habit in 6+ months.', type: 'best_habit_months', target: 6, bonus: 60, remark: 'Small routines compound into major wins.', builtin: true },
-        { id: 'ach_daily_10', title: 'Calendar Regular', desc: 'Check off 10 days on the yearly calendar.', type: 'daily_checks', target: 10, bonus: 45, remark: 'Showing up daily beats waiting for motivation.', builtin: true },
-        { id: 'ach_reflect', title: 'Thoughtful Reviewer', desc: 'Write notes on 5 completed tasks.', type: 'remarks_written', target: 5, bonus: 35, remark: 'Reflecting turns finished tasks into lessons.', builtin: true }
+        { id: 'ach_daily_10', title: 'Calendar Regular', desc: 'Check off 10 days on the yearly calendar.', type: 'daily_checks', target: 10, bonus: 45, remark: 'Showing up daily beats waiting for motivation.', builtin: true }
       ];
 
       const DEFAULT_RIVALS = [
-        { id: 'r_aarav', name: 'Aarav Mehta', tag: 'League Leader', score: 1620, donePct: 86, streak: 14, note: 'Consistent every Monday morning', color: '#C87D0A', builtin: true },
-        { id: 'r_priya', name: 'Priya Nair', tag: 'Habit Specialist', score: 1410, donePct: 78, streak: 11, note: 'Rarely misses a monthly habit', color: '#0F6E56', builtin: true },
-        { id: 'r_kabir', name: 'Kabir Rao', tag: 'Steady Climber', score: 1280, donePct: 69, streak: 8, note: 'Strong finisher in Q3 and Q4', color: '#2563EB', builtin: true },
-        { id: 'r_meera', name: 'Meera Joshi', tag: 'Weekend Sprinter', score: 1040, donePct: 58, streak: 5, note: 'Batches big goals on Sundays', color: '#CF5C36', builtin: true },
-        { id: 'r_rohan', name: 'Rohan Kulkarni', tag: 'Fresh Challenger', score: 790, donePct: 45, streak: 3, note: 'Just kicked off his Q4 push', color: '#0891B2', builtin: true }
+        { id: 'r_aarav', name: 'Aarav Mehta', tag: 'League Leader', score: 1700, donePct: 86, streak: 14, note: 'Plans tomorrow every night at 9 PM', color: '#C87D0A', builtin: true },
+        { id: 'r_priya', name: 'Priya Nair', tag: 'Habit Specialist', score: 1470, donePct: 78, streak: 11, note: 'Rarely misses a daily checklist', color: '#0F6E56', builtin: true },
+        { id: 'r_kabir', name: 'Kabir Rao', tag: 'Steady Climber', score: 1320, donePct: 69, streak: 8, note: 'Strong finisher every weekend', color: '#2563EB', builtin: true },
+        { id: 'r_meera', name: 'Meera Joshi', tag: 'Morning Sprinter', score: 1080, donePct: 58, streak: 5, note: 'Knocks out her #1 task before 10 AM', color: '#CF5C36', builtin: true },
+        { id: 'r_rohan', name: 'Rohan Kulkarni', tag: 'Fresh Challenger', score: 820, donePct: 45, streak: 3, note: 'Building his first 7-day streak', color: '#0891B2', builtin: true }
       ];
 
-      /* ---------------- Helpers ---------------- */
+      /* ---------------- Date & Format Helpers ---------------- */
       const uid = (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
       const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
       const initials = (name) => String(name || 'Y').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase() || 'Y';
-      const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
       const pad2 = (n) => String(n).padStart(2, '0');
       const dKey = (y, m, d) => `${y}-${pad2(m+1)}-${pad2(d)}`;
+      const dateToKey = (dt) => dKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const keyToDate = (k) => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+      const addDays = (k, delta) => { const dt = keyToDate(k); dt.setDate(dt.getDate() + delta); return dateToKey(dt); };
+      const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
       const catColor = (id) => (CATEGORIES.find(c => c.id === id) || CATEGORIES[0]).color;
+      const TODAY_KEY = dateToKey(TODAY);
+      const YESTERDAY_KEY = addDays(TODAY_KEY, -1);
+      const TOMORROW_KEY = addDays(TODAY_KEY, 1);
+
+      function relativeDayLabel(k) {
+        if (k === TODAY_KEY) return 'Today';
+        if (k === TOMORROW_KEY) return 'Tomorrow';
+        if (k === YESTERDAY_KEY) return 'Yesterday';
+        return WEEKDAYS_FULL[keyToDate(k).getDay()];
+      }
+      function prettyDate(k) {
+        const dt = keyToDate(k);
+        return `${WEEKDAYS_SHORT[dt.getDay()]}, ${MONTHS_SHORT[dt.getMonth()]} ${dt.getDate()}`;
+      }
 
       function getGrade(ratio) {
         if (ratio >= 1.0) return { grade: 'S', label: 'Extraordinary', color: 'var(--ym-success)', remark: 'Target surpassed — an unforgettable year!' };
-        if (ratio >= 0.85) return { grade: 'A+', label: 'Top Performer', color: 'var(--ym-success)', remark: 'Outstanding consistency across the board.' };
+        if (ratio >= 0.85) return { grade: 'A+', label: 'Top Performer', color: 'var(--ym-success)', remark: 'Outstanding consistency across days and months.' };
         if (ratio >= 0.70) return { grade: 'A', label: 'Strong Year', color: 'var(--ym-primary)', remark: 'Great momentum — one push away from the lead.' };
-        if (ratio >= 0.55) return { grade: 'B+', label: 'Solid Progress', color: 'var(--ym-primary)', remark: 'Steady climb. Keep checking off small wins.' };
-        if (ratio >= 0.40) return { grade: 'B', label: 'Good Traction', color: 'var(--ym-gold)', remark: 'Building rhythm — focus on one open month.' };
-        if (ratio >= 0.20) return { grade: 'C', label: 'Warming Up', color: 'var(--ym-coral)', remark: 'Good start! Pick two easy wins this week.' };
-        return { grade: 'D', label: 'Just Started', color: 'var(--ym-muted)', remark: 'Clean runway ahead. Check off your first task!' };
+        if (ratio >= 0.55) return { grade: 'B+', label: 'Solid Progress', color: 'var(--ym-primary)', remark: 'Steady climb. Keep finishing tomorrow’s top 3!' };
+        if (ratio >= 0.40) return { grade: 'B', label: 'Good Traction', color: 'var(--ym-gold)', remark: 'Building rhythm — plan tomorrow tonight.' };
+        if (ratio >= 0.20) return { grade: 'C', label: 'Warming Up', color: 'var(--ym-coral)', remark: 'Good start! Check off two quick wins today.' };
+        return { grade: 'D', label: 'Just Started', color: 'var(--ym-muted)', remark: 'Add your first task for today or tomorrow!' };
       }
 
       function monthRemark(done, total) {
-        if (total === 0) return 'No tasks yet';
+        if (total === 0) return 'No goals yet';
         const pct = Math.round((done / total) * 100);
         if (pct === 100) return 'Perfect month!';
         if (pct >= 80) return 'Nearly spotless';
@@ -595,59 +642,76 @@
         return 'Ready to begin';
       }
 
+      function dayRemark(done, total, isTomorrow) {
+        if (total === 0) return isTomorrow ? 'Plan 2–3 easy wins for tomorrow' : 'Add a small goal to start';
+        const pct = Math.round((done / total) * 100);
+        if (pct === 100) return 'Perfect day! Everything done';
+        if (pct >= 67) return 'Great pace — almost finished!';
+        if (done > 0) return 'Good start! Keep going';
+        return isTomorrow ? `${total} task${total===1?'':'s'} planned ahead` : 'Ready when you are';
+      }
+
       /* ---------------- Seed Data ---------------- */
+      function buildSeedDailyTasks() {
+        const dt = (dateKey, title, category, points, done, remark = '') => ({
+          id: uid('d'), date: dateKey, title, category, points, done, remark
+        });
+        return [
+          // Yesterday
+          dt(YESTERDAY_KEY, '30 min morning walk', 'Health', 10, true, 'Felt energized all morning.'),
+          dt(YESTERDAY_KEY, 'Review weekly expenses', 'Finance', 10, true, ''),
+          dt(YESTERDAY_KEY, 'Read 20 pages', 'Learning', 10, true, 'Chapter 4 finished!'),
+          // Today
+          dt(TODAY_KEY, 'Drink 2L of water', 'Health', 5, true, ''),
+          dt(TODAY_KEY, 'Complete main priority task', 'Work', 20, true, 'Wrapped up cleanly before lunch.'),
+          dt(TODAY_KEY, 'Evening 20 min walk', 'Health', 10, false, ''),
+          dt(TODAY_KEY, 'Write tomorrow’s top 3', 'Personal', 5, false, ''),
+          // Tomorrow (ready for beginner planning!)
+          dt(TOMORROW_KEY, 'Plan top goal for the week', 'Work', 15, false, ''),
+          dt(TOMORROW_KEY, '30 min stretch or walk', 'Health', 10, false, '')
+        ];
+      }
+
       function buildSeed() {
-        const y = 2026;
+        const y = TODAY.getFullYear();
         const t = (m, day, title, category, points, done, remark = '') => ({
           id: uid('t'), year: y, month: m, day, title, category, points, done, remark
         });
 
         const tasks = [
-          // Jan (3/3 = 100%)
           t(0, 6, 'Set annual goals & budget', 'Finance', 20, true, 'Mapped savings targets early.'),
           t(0, 14, '10k steps for 15 days', 'Health', 20, true, 'Morning walks stuck nicely.'),
           t(0, 26, 'Ship Q1 kickoff proposal', 'Work', 25, true, 'Approved on first review.'),
-          // Feb (3/3 = 100%)
           t(1, 8, 'Finish "Atomic Habits" notes', 'Learning', 20, true, 'Started habit stacking.'),
           t(1, 18, 'Automate monthly savings', 'Finance', 20, true, 'Auto-transfer active on the 1st.'),
           t(1, 25, 'Complete 12 gym sessions', 'Health', 25, true, 'New consistency personal best.'),
-          // Mar (2/3)
           t(2, 7, 'Deliver client prototype v1', 'Work', 30, true, 'Great feedback on demo day.'),
           t(2, 16, 'Complete SQL tuning course', 'Learning', 25, true, 'Used tips on live queries.'),
           t(2, 29, 'Cancel unused subscriptions', 'Finance', 15, false, ''),
-          // Apr (2/3)
           t(3, 10, 'File annual taxes early', 'Finance', 25, true, 'Two weeks ahead of deadline.'),
           t(3, 19, 'Plan weekend coastal trip', 'Personal', 15, true, 'Booked early and saved.'),
           t(3, 27, 'Mentor a junior teammate', 'Work', 20, false, ''),
-          // May (2/3)
           t(4, 7, 'Run first 5K under 30 min', 'Health', 30, true, 'Finished at 28:42!'),
           t(4, 18, 'Publish portfolio case study', 'Work', 25, true, ''),
           t(4, 26, 'Declutter & donate clothes', 'Personal', 15, false, ''),
-          // Jun (2/3 — 1 click away from Triple Crown!)
           t(5, 5, 'Mid-year net worth review', 'Finance', 20, true, 'Ahead of plan by 8%.'),
           t(5, 16, 'Finish TypeScript deep dive', 'Learning', 25, true, ''),
           t(5, 25, 'Half-year reflection journal', 'Personal', 20, false, 'Celebrate wins & prune clutter.'),
-          // Jul (2/3)
           t(6, 9, 'Take 5 days unplugged', 'Personal', 25, true, 'Came back recharged.'),
           t(6, 18, 'Top up emergency fund', 'Finance', 15, true, ''),
           t(6, 28, 'Refactor reporting pipeline', 'Work', 30, false, ''),
-          // Aug (2/3)
           t(7, 8, 'Try a new cardio sport', 'Health', 20, true, 'Played badminton twice weekly.'),
           t(7, 21, 'Give an internal tech talk', 'Work', 30, true, 'Well received by the team.'),
           t(7, 30, 'Read two non-fiction books', 'Learning', 20, false, ''),
-          // Sep (2/3)
           t(8, 10, 'Draft Q4 roadmap', 'Work', 25, true, ''),
           t(8, 19, 'Rebalance investments', 'Finance', 20, true, ''),
           t(8, 28, 'Sleep before 11pm streak', 'Health', 25, false, ''),
-          // Oct (2/3)
           t(9, 11, 'Build weekend side project', 'Learning', 30, true, 'Shipped working prototype.'),
           t(9, 22, 'Family dinner & photo sync', 'Personal', 20, true, ''),
           t(9, 30, 'Review insurance policy', 'Finance', 15, false, ''),
-          // Nov (0/3 — 1 click away from All-Year Streak!)
           t(10, 9, 'Annual self-review draft', 'Work', 25, false, ''),
           t(10, 18, '30-min daily walk challenge', 'Health', 20, false, ''),
           t(10, 26, 'Holiday & year-end budget', 'Finance', 15, false, ''),
-          // Dec (1/4 — Current Month!)
           t(11, 8, 'Back up photos & notes', 'Personal', 15, true, ''),
           t(11, 16, 'Close Q4 sprint goals', 'Work', 30, false, ''),
           t(11, 24, 'Finish year-end book', 'Learning', 20, false, ''),
@@ -662,32 +726,42 @@
         ];
 
         const dailyChecks = {};
-        [1,2,3,4,6,8,9,10,12,14,15,17,19,20,21,22,23].forEach(d => { dailyChecks[dKey(y, 11, d)] = true; });
+        const curM = TODAY.getMonth();
+        for (let d = 1; d <= Math.min(TODAY.getDate(), 26); d++) {
+          if (![5, 7, 11, 13, 16, 18].includes(d)) dailyChecks[dKey(y, curM, d)] = true;
+        }
         [3,5,7,10,14,18,22].forEach(d => { dailyChecks[dKey(y, 0, d)] = true; });
 
         return {
-          version: 2,
+          version: 3,
           theme: 'linen',
           userName: 'You',
           activeYear: y,
-          activeView: 'checklist', // 'checklist' | 'calendar' | 'leaderboard' | 'score'
-          layoutMode: 'grid', // 'grid' | 'scroll' | 'Q1' | 'Q2' | 'Q3' | 'Q4'
+          activeView: 'daily', // Daily is now the MAIN default tab!
+          dailyAnchor: TODAY_KEY,
+          dailyLayout: '3day', // '3day' | 'week'
+          dailyQuickPts: 10,
+          showIdeas: false,
+          layoutMode: 'grid',
+          calMode: 'check', // 'check' | 'open'
           showFilters: false,
           filters: { search: '', category: 'All', status: 'All' },
-          settings: { annualTarget: 2000, dailyPointValue: 5 },
+          settings: { annualTarget: 2200, dailyPointValue: 5 },
+          dailyTasks: buildSeedDailyTasks(),
+          dailyNotes: { [YESTERDAY_KEY]: 'Solid day — kept my walk streak alive.' },
           tasks,
           habits,
           dailyChecks,
           monthRemarks: {
-            '2026-0': 'Best start ever — every goal checked off ahead of schedule.',
-            '2026-1': 'Kept the momentum rolling cleanly.'
+            [`${y}-0`]: 'Best start ever — every goal checked off ahead of schedule.',
+            [`${y}-1`]: 'Kept the momentum rolling cleanly.'
           },
           rivals: JSON.parse(JSON.stringify(DEFAULT_RIVALS)),
           achievements: JSON.parse(JSON.stringify(DEFAULT_ACHIEVEMENTS))
         };
       }
 
-      /* ---------------- State & Persistence ---------------- */
+      /* ---------------- State & Migration ---------------- */
       let state = loadState();
       let undoStack = [];
       let prevUnlocked = new Set();
@@ -700,35 +774,43 @@
             const p = JSON.parse(raw);
             if (p && Array.isArray(p.tasks)) return hydrateState(p);
           }
-          // Graceful migration from v1
-          const old = localStorage.getItem(LEGACY_KEY);
-          if (old) {
-            const p = JSON.parse(old);
-            if (p && Array.isArray(p.tasks)) {
-              p.version = 2;
-              p.theme = 'linen';
-              p.userName = 'You';
-              p.activeView = 'checklist';
-              p.layoutMode = 'grid';
-              p.showFilters = false;
-              p.rivals = JSON.parse(JSON.stringify(DEFAULT_RIVALS));
-              p.achievements = JSON.parse(JSON.stringify(DEFAULT_ACHIEVEMENTS));
-              return hydrateState(p);
+          for (const lk of LEGACY_KEYS) {
+            const old = localStorage.getItem(lk);
+            if (old) {
+              const p = JSON.parse(old);
+              if (p && Array.isArray(p.tasks)) {
+                p.version = 3;
+                p.activeView = 'daily';
+                p.dailyAnchor = TODAY_KEY;
+                p.dailyLayout = '3day';
+                p.dailyQuickPts = 10;
+                p.calMode = 'check';
+                p.dailyTasks = buildSeedDailyTasks();
+                p.dailyNotes = {};
+                p.achievements = JSON.parse(JSON.stringify(DEFAULT_ACHIEVEMENTS));
+                if (!Array.isArray(p.rivals) || !p.rivals.length) p.rivals = JSON.parse(JSON.stringify(DEFAULT_RIVALS));
+                p.settings = { annualTarget: Math.max(2200, p.settings?.annualTarget || 2200), dailyPointValue: p.settings?.dailyPointValue || 5 };
+                return hydrateState(p);
+              }
             }
           }
-        } catch (err) {
-          console.warn('State load warning:', err);
-        }
+        } catch (err) { console.warn('Load warning:', err); }
         return buildSeed();
       }
 
       function hydrateState(p) {
         if (!p.theme) p.theme = 'linen';
         if (!p.userName) p.userName = 'You';
-        if (!p.activeView || !['checklist','calendar','leaderboard','score'].includes(p.activeView)) p.activeView = 'checklist';
+        if (!p.activeView || !['daily','monthly','calendar','leaderboard','score'].includes(p.activeView)) p.activeView = 'daily';
+        if (!p.dailyAnchor || !/^\d{4}-\d{2}-\d{2}$/.test(p.dailyAnchor)) p.dailyAnchor = TODAY_KEY;
+        if (!p.dailyLayout) p.dailyLayout = '3day';
+        if (!p.dailyQuickPts) p.dailyQuickPts = 10;
         if (!p.layoutMode) p.layoutMode = 'grid';
+        if (!p.calMode) p.calMode = 'check';
         if (!p.filters) p.filters = { search: '', category: 'All', status: 'All' };
-        if (!p.settings) p.settings = { annualTarget: 2000, dailyPointValue: 5 };
+        if (!p.settings) p.settings = { annualTarget: 2200, dailyPointValue: 5 };
+        if (!Array.isArray(p.dailyTasks)) p.dailyTasks = [];
+        if (!p.dailyNotes || typeof p.dailyNotes !== 'object') p.dailyNotes = {};
         if (!Array.isArray(p.habits)) p.habits = [];
         if (!p.dailyChecks) p.dailyChecks = {};
         if (!p.monthRemarks) p.monthRemarks = {};
@@ -742,30 +824,28 @@
       }
 
       function applyTheme(name) {
-        const valid = ['linen','ocean','midnight'].includes(name) ? name : 'linen';
-        state.theme = valid;
-        document.documentElement.setAttribute('data-theme', valid);
-        document.querySelectorAll('[data-theme-pick]').forEach(el => {
-          el.classList.toggle('active', el.dataset.themePick === valid);
-        });
+        const v = ['linen','ocean','midnight'].includes(name) ? name : 'linen';
+        state.theme = v;
+        document.documentElement.setAttribute('data-theme', v);
+        document.querySelectorAll('[data-theme-pick]').forEach(el => el.classList.toggle('active', el.dataset.themePick === v));
         saveState();
       }
 
       function pushUndo() {
         undoStack.push(JSON.stringify({
+          dailyTasks: state.dailyTasks, dailyNotes: state.dailyNotes,
           tasks: state.tasks, habits: state.habits, dailyChecks: state.dailyChecks,
           monthRemarks: state.monthRemarks, rivals: state.rivals, achievements: state.achievements,
           settings: state.settings, userName: state.userName
         }));
-        if (undoStack.length > 15) undoStack.shift();
+        if (undoStack.length > 18) undoStack.shift();
         const btn = document.getElementById('menu-undo');
         if (btn) btn.disabled = false;
       }
 
       function performUndo() {
         if (!undoStack.length) return;
-        const snap = JSON.parse(undoStack.pop());
-        Object.assign(state, snap);
+        Object.assign(state, JSON.parse(undoStack.pop()));
         saveState();
         const btn = document.getElementById('menu-undo');
         if (btn) btn.disabled = undoStack.length === 0;
@@ -774,9 +854,10 @@
         showToast('Undid last change', '', 'muted');
       }
 
-      /* ---------------- Metrics & Leaderboard Engine ---------------- */
+      /* ---------------- Metrics & Leaderboard ---------------- */
       function computeMetrics(year) {
         const yTasks = state.tasks.filter(t => t.year === year);
+        const yDaily = state.dailyTasks.filter(dt => dt.date && dt.date.startsWith(`${year}-`));
         const yHabits = state.habits.filter(h => h.year === year);
         const dayVal = Number(state.settings.dailyPointValue) || 5;
 
@@ -785,6 +866,8 @@
           const done = mt.filter(t => t.done).length;
           const total = mt.length;
           const taskPts = mt.filter(t => t.done).reduce((s, t) => s + (Number(t.points) || 0), 0);
+          const mPrefix = `${year}-${pad2(idx+1)}-`;
+          const mDailyPts = yDaily.filter(d => d.done && d.date.startsWith(mPrefix)).reduce((s, d) => s + (Number(d.points) || 0), 0);
           const habitPts = yHabits.reduce((s, h) => s + (h.months[idx] ? (Number(h.pointsPerMonth) || 10) : 0), 0);
           const dim = daysInMonth(year, idx);
           let dailyCount = 0;
@@ -794,15 +877,17 @@
           return {
             index: idx, name, short: MONTHS_SHORT[idx], tasks: mt,
             done, total, pct: total ? Math.round((done / total) * 100) : 0,
-            taskPts, habitPts, dailyCount, dailyPts,
-            totalPts: taskPts + habitPts + dailyPts,
+            taskPts, mDailyPts, habitPts, dailyCount, dailyPts,
+            totalPts: taskPts + mDailyPts + habitPts + dailyPts,
             remark: monthRemark(done, total)
           };
         });
 
         const totalTasks = yTasks.length;
         const doneTasks = yTasks.filter(t => t.done).length;
-        const completionPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        const dailyTotal = yDaily.length;
+        const dailyDone = yDaily.filter(d => d.done).length;
+        const dailyTaskPoints = yDaily.filter(d => d.done).reduce((s, d) => s + (Number(d.points) || 0), 0);
         const taskPoints = months.reduce((s, m) => s + m.taskPts, 0);
         const habitPoints = months.reduce((s, m) => s + m.habitPts, 0);
         const dailyChecksCount = months.reduce((s, m) => s + m.dailyCount, 0);
@@ -815,14 +900,29 @@
           const tot = sl.reduce((s, m) => s + m.total, 0);
           return tot > 0 && d / tot >= 0.8;
         }).length;
-        const categoriesDone = new Set(yTasks.filter(t => t.done).map(t => t.category)).size;
+
+        const catsDoneSet = new Set([
+          ...yTasks.filter(t => t.done).map(t => t.category),
+          ...yDaily.filter(t => t.done).map(t => t.category)
+        ]);
         const bestHabitMonths = yHabits.reduce((mx, h) => Math.max(mx, h.months.filter(Boolean).length), 0);
-        const remarksWritten = yTasks.filter(t => t.done && (t.remark || '').trim()).length;
+
+        // Perfect days (days with 2+ daily tasks all completed)
+        const byDay = {};
+        yDaily.forEach(d => { (byDay[d.date] = byDay[d.date] || []).push(d); });
+        const perfectDays = Object.values(byDay).filter(arr => arr.length >= 2 && arr.every(x => x.done)).length;
+        const tomorrowPlanned = state.dailyTasks.filter(d => d.date === TOMORROW_KEY).length;
 
         const statsMap = {
-          tasks_done: doneTasks, perfect_months: perfectMonths, strong_quarters: strongQuarters,
-          active_months: activeMonths, categories_done: categoriesDone, best_habit_months: bestHabitMonths,
-          daily_checks: dailyChecksCount, remarks_written: remarksWritten, total_task_points: taskPoints
+          tomorrow_planned: tomorrowPlanned,
+          perfect_days: perfectDays,
+          all_done: doneTasks + dailyDone,
+          perfect_months: perfectMonths,
+          strong_quarters: strongQuarters,
+          active_months: activeMonths,
+          categories_done: catsDoneSet.size,
+          best_habit_months: bestHabitMonths,
+          daily_checks: dailyChecksCount
         };
 
         const achievements = state.achievements.map(a => {
@@ -832,23 +932,30 @@
         });
 
         const bonusPoints = achievements.filter(a => a.unlocked).reduce((s, a) => s + (Number(a.bonus) || 0), 0);
-        const totalScore = taskPoints + habitPoints + dailyPoints + bonusPoints;
-        const annualTarget = Math.max(100, Number(state.settings.annualTarget) || 2000);
+        const totalScore = taskPoints + dailyTaskPoints + habitPoints + dailyPoints + bonusPoints;
+        const annualTarget = Math.max(100, Number(state.settings.annualTarget) || 2200);
         const gradeInfo = getGrade(totalScore / annualTarget);
 
-        // Compute current streak (active days in Dec or total active months)
+        // Streak
         let streak = 0;
         if (year === TODAY.getFullYear()) {
-          for (let d = TODAY.getDate() - 1; d >= 1; d--) {
-            if (state.dailyChecks[dKey(year, TODAY.getMonth(), d)]) streak++;
-            else break;
+          for (let i = 0; i < 60; i++) {
+            const k = addDays(TODAY_KEY, -i);
+            if (state.dailyChecks[k]) streak++;
+            else if (i > 0) break;
           }
-          if (state.dailyChecks[dKey(year, TODAY.getMonth(), TODAY.getDate())]) streak++;
-        } else {
-          streak = activeMonths;
-        }
+        } else streak = activeMonths;
 
-        // Build Live Leaderboard
+        // Today summary
+        const todayList = state.dailyTasks.filter(d => d.date === TODAY_KEY);
+        const todayDone = todayList.filter(d => d.done).length;
+        const todayTotal = todayList.length;
+
+        // Leaderboard
+        const overallTotal = totalTasks + dailyTotal;
+        const overallDone = doneTasks + dailyDone;
+        const completionPct = overallTotal ? Math.round((overallDone / overallTotal) * 100) : 0;
+
         const youEntry = {
           id: '__you__',
           name: state.userName || 'You',
@@ -856,40 +963,33 @@
           score: totalScore,
           donePct: completionPct,
           streak: Math.max(streak, activeMonths),
-          note: `${doneTasks}/${totalTasks} tasks · ${achievements.filter(a => a.unlocked).length} badges`,
+          note: `Today ${todayDone}/${todayTotal} · ${achievements.filter(a => a.unlocked).length} badges`,
           color: 'var(--ym-primary)',
           isYou: true
         };
 
-        const standings = [
-          youEntry,
-          ...state.rivals.map(r => ({ ...r, isYou: false }))
-        ].sort((a, b) => b.score - a.score || (b.isYou ? -1 : 1));
-
+        const standings = [youEntry, ...state.rivals.map(r => ({ ...r, isYou: false }))]
+          .sort((a, b) => b.score - a.score || ((a.isYou ? 1 : 0) - (b.isYou ? 1 : 0)));
         standings.forEach((s, idx) => { s.rank = idx + 1; });
         const youIdx = standings.findIndex(s => s.isYou);
         const myRank = youIdx + 1;
         const leader = standings[0];
         const nextRival = youIdx > 0 ? standings[youIdx - 1] : null;
         const gapToNext = nextRival ? nextRival.score - totalScore : 0;
-        const gapToLeader = leader && !leader.isYou ? leader.score - totalScore : 0;
 
         const catStats = CATEGORIES.map(c => {
-          const ct = yTasks.filter(t => t.category === c.id);
-          const d = ct.filter(t => t.done).length;
-          const pts = ct.filter(t => t.done).reduce((s, t) => s + (Number(t.points) || 0), 0);
-          return { ...c, total: ct.length, done: d, pct: ct.length ? Math.round((d/ct.length)*100) : 0, pts };
+          const all = [...yTasks.filter(t => t.category === c.id), ...yDaily.filter(t => t.category === c.id)];
+          const d = all.filter(t => t.done).length;
+          return { ...c, total: all.length, done: d, pct: all.length ? Math.round((d / all.length) * 100) : 0 };
         });
 
-        const nextAch = achievements.filter(a => !a.unlocked).sort((a, b) => b.pct - a.pct)[0];
-
         return {
-          year, months, totalTasks, doneTasks, completionPct,
+          year, months, totalTasks, doneTasks, dailyTotal, dailyDone, dailyTaskPoints,
           taskPoints, habitPoints, dailyPoints, dailyChecksCount, bonusPoints,
           totalScore, annualTarget, targetPct: Math.min(100, Math.round((totalScore / annualTarget) * 100)),
           gradeInfo, achievements, unlockedCount: achievements.filter(a => a.unlocked).length,
-          catStats, standings, myRank, leader, nextRival, gapToNext, gapToLeader,
-          activeMonths, perfectMonths, nextAch, streak: Math.max(streak, activeMonths)
+          catStats, standings, myRank, leader, nextRival, gapToNext,
+          todayDone, todayTotal, tomorrowPlanned, perfectDays, streak, activeMonths, perfectMonths
         };
       }
 
@@ -907,12 +1007,11 @@
           }
         });
         prevUnlocked = new Set(m.achievements.filter(a => a.unlocked).map(a => a.id));
-
         if (prevRank !== null && m.myRank < prevRank) {
           const passed = m.standings[m.myRank];
           showToast(
             m.myRank === 1 ? 'You took #1 on the Leaderboard!' : `Rank Up! Now #${m.myRank} of ${m.standings.length}`,
-            passed ? `You just passed ${passed.name}!` : 'Keep the lead strong.',
+            passed ? `You passed ${passed.name}!` : 'Keep the lead strong.',
             'gold'
           );
         }
@@ -941,23 +1040,20 @@
         }, tone === 'gold' ? 4600 : 2800);
       }
 
-      /* ---------------- Hero Banner (Simple & Motivating) ---------------- */
+      /* ---------------- Hero Banner ---------------- */
       function renderHero(m) {
         const rankPill = document.getElementById('nav-rank-pill');
         if (rankPill) rankPill.textContent = `#${m.myRank}`;
 
         const leaderPct = m.leader && m.leader.score > 0
-          ? Math.min(100, Math.round((m.totalScore / m.leader.score) * 100))
-          : 100;
+          ? Math.min(100, Math.round((m.totalScore / m.leader.score) * 100)) : 100;
 
-        const rivalHeadline = m.nextRival
+        const rivalText = m.nextRival
           ? `<strong>${m.gapToNext} pts</strong> behind <strong>${esc(m.nextRival.name)}</strong> (#${m.nextRival.rank})`
-          : `You're leading the pack! <strong>#${1} of ${m.standings.length}</strong>`;
+          : `You lead #1 of ${m.standings.length}!`;
 
-        const el = document.getElementById('hero-strip');
-        el.innerHTML = `
+        document.getElementById('hero-strip').innerHTML = `
           <div class="card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <!-- Left: Score + Grade -->
             <div class="flex items-center gap-3.5 min-w-0">
               <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl num shrink-0 border" style="background: var(--ym-primary-soft); color: var(--ym-primary); border-color: color-mix(in srgb, var(--ym-primary) 22%, var(--ym-border));">
                 ${m.gradeInfo.grade}
@@ -965,21 +1061,18 @@
               <div class="min-w-0">
                 <div class="flex items-baseline gap-2 flex-wrap">
                   <span class="text-xl font-bold num leading-none">${m.totalScore.toLocaleString()}</span>
-                  <span class="text-xs muted num">pts · ${m.doneTasks}/${m.totalTasks} tasks done</span>
+                  <span class="text-xs muted num">pts · Today ${m.todayDone}/${m.todayTotal} · ${m.streak}d streak</span>
                 </div>
                 <div class="text-xs mt-1 muted truncate">${esc(m.gradeInfo.label)} — ${esc(m.gradeInfo.remark)}</div>
               </div>
             </div>
 
-            <!-- Right: Clean Leader-to-Beat Strip -->
-            <div class="flex-1 lg:max-w-[460px] soft-box px-3.5 py-2.5 flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs num" style="background: var(--ym-gold-soft); color: var(--ym-gold);">
-                #${m.myRank}
-              </div>
+            <div class="flex-1 lg:max-w-[440px] soft-box px-3.5 py-2.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs num" style="background: var(--ym-gold-soft); color: var(--ym-gold);">#${m.myRank}</div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="truncate">${rivalHeadline}</span>
-                  <button type="button" id="hero-go-board" class="font-semibold shrink-0 cursor-pointer hover:underline" style="color: var(--ym-primary);">Standings →</button>
+                  <span class="truncate">${rivalText}</span>
+                  <button type="button" id="hero-go-lb" class="font-semibold shrink-0 cursor-pointer hover:underline" style="color: var(--ym-primary);">Leaders →</button>
                 </div>
                 <div class="p-track mt-1.5" style="background: var(--ym-card);">
                   <div class="p-fill" style="width:${leaderPct}%; background: ${m.myRank === 1 ? 'var(--ym-gold)' : 'var(--ym-primary)'};"></div>
@@ -988,16 +1081,334 @@
             </div>
           </div>
         `;
-        document.getElementById('hero-go-board').addEventListener('click', () => {
+        document.getElementById('hero-go-lb').addEventListener('click', () => {
           state.activeView = 'leaderboard';
           saveState();
           renderAll();
         });
       }
 
-      /* ---------------- View 1: Checklist (12 Month Columns — Clean!) ---------------- */
-      function renderChecklist(m) {
-        const el = document.getElementById('view-checklist');
+      /* ---------------- View 1: DAILY (Main Beginner-Friendly View!) ---------------- */
+      function renderDaily(m) {
+        const el = document.getElementById('view-daily');
+        const anchor = state.dailyAnchor || TODAY_KEY;
+        const layout = state.dailyLayout || '3day';
+
+        // Build day keys to display
+        let dayKeys = [];
+        if (layout === 'week') {
+          const dt = keyToDate(anchor);
+          const diffToMon = (dt.getDay() + 6) % 7;
+          const mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - diffToMon);
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+            dayKeys.push(dateToKey(d));
+          }
+        } else {
+          dayKeys = [addDays(anchor, -1), anchor, addDays(anchor, 1)];
+        }
+
+        const isDefaultToday = anchor === TODAY_KEY;
+
+        const toolbar = `
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="seg" role="group" aria-label="Daily view range">
+                <button class="seg-item ${layout === '3day' ? 'active' : ''}" data-dlayout="3day">3 Days</button>
+                <button class="seg-item ${layout === 'week' ? 'active' : ''}" data-dlayout="week">Full Week</button>
+              </div>
+
+              <div class="inline-flex items-center gap-1 rounded-xl border p-1" style="background: var(--ym-card); border-color: var(--ym-border);">
+                <button id="d-prev" class="w-7 h-7 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer text-sm leading-none muted" title="Previous day" aria-label="Previous day">‹</button>
+                <button id="d-today" class="px-2.5 h-7 rounded-lg text-xs font-semibold cursor-pointer" style="${isDefaultToday ? 'background: var(--ym-primary-soft); color: var(--ym-primary);' : 'color: var(--ym-fg);'}">Today</button>
+                <button id="d-next" class="w-7 h-7 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer text-sm leading-none muted" title="Next day" aria-label="Next day">›</button>
+              </div>
+
+              <input id="d-picker" type="date" value="${anchor}" class="ym-input w-auto py-1.5 px-2.5 text-xs num" aria-label="Jump to date" />
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="btn-ideas-toggle" class="btn-ghost h-8 px-3 text-xs">${state.showIdeas ? 'Hide ideas' : 'Starter ideas'}</button>
+              <button id="btn-go-monthly" class="btn-ghost h-8 px-3 text-xs" style="color: var(--ym-primary);">Monthly goals →</button>
+            </div>
+          </div>
+        `;
+
+        const quickPts = Number(state.dailyQuickPts) || 10;
+
+        const ideasStrip = state.showIdeas ? `
+          <div class="card p-3.5 mb-4 fade-up flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold mr-1">Tap to add to Tomorrow:</span>
+            ${STARTER_IDEAS.map((idea, idx) => `
+              <button type="button" class="chip-btn" data-add-idea="${idx}">+ ${esc(idea.title)} <span class="num muted">+${idea.points}</span></button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const colsHTML = dayKeys.map(k => {
+          const isToday = k === TODAY_KEY;
+          const isTomorrow = k === TOMORROW_KEY;
+          const isPast = k < TODAY_KEY;
+          const label = relativeDayLabel(k);
+          const dateSub = prettyDate(k);
+          const list = state.dailyTasks
+            .filter(x => x.date === k)
+            .sort((a, b) => (a.done !== b.done ? (a.done ? 1 : -1) : 0));
+          const done = list.filter(x => x.done).length;
+          const total = list.length;
+          const pct = total ? Math.round((done / total) * 100) : 0;
+          const pts = list.filter(x => x.done).reduce((s, x) => s + (Number(x.points) || 0), 0);
+          const isPerfect = total >= 2 && done === total;
+          const openCount = total - done;
+          const nextDayKey = addDays(k, 1);
+          const note = state.dailyNotes[k] || '';
+
+          const headerTint = isToday
+            ? 'background: var(--ym-primary-soft);'
+            : isTomorrow
+              ? 'background: var(--ym-gold-soft);'
+              : '';
+          const cardBorder = isToday
+            ? 'border-color: color-mix(in srgb, var(--ym-primary) 55%, var(--ym-border));'
+            : isTomorrow
+              ? 'border-color: color-mix(in srgb, var(--ym-gold) 45%, var(--ym-border));'
+              : '';
+
+          const badgeHTML = isPerfect
+            ? `<span class="text-xs px-2 py-0.5 rounded-full font-semibold" style="background: var(--ym-success-soft); color: var(--ym-success);">Perfect</span>`
+            : isToday
+              ? `<span class="text-xs px-2 py-0.5 rounded-full font-semibold" style="background: var(--ym-primary); color: var(--ym-primary-fg);">Focus</span>`
+              : isTomorrow
+                ? `<span class="text-xs px-2 py-0.5 rounded-full font-semibold" style="background: var(--ym-gold); color: #FFFFFF;">Plan Next Day</span>`
+                : '';
+
+          const placeholder = isTomorrow
+            ? 'Write a task for tomorrow...'
+            : isToday
+              ? 'Add a task for today...'
+              : 'Add a task...';
+
+          return `
+            <section class="card flex flex-col overflow-hidden" style="${cardBorder}">
+              <!-- Column Header -->
+              <div class="px-4 pt-4 pb-3 border-b" style="border-color: var(--ym-border); ${headerTint}">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="text-base font-bold tracking-tight leading-none">${label}</h2>
+                      ${badgeHTML}
+                    </div>
+                    <div class="text-xs muted mt-1">${dateSub}</div>
+                  </div>
+                  <div class="text-right num shrink-0">
+                    <div class="text-sm font-bold">${done}/${total}</div>
+                    <div class="text-xs muted">${pct}%</div>
+                  </div>
+                </div>
+                <div class="p-track mt-3" style="background: var(--ym-card);">
+                  <div class="p-fill" style="width:${pct}%; background: ${isPerfect ? 'var(--ym-success)' : isTomorrow ? 'var(--ym-gold)' : 'var(--ym-primary)'};"></div>
+                </div>
+              </div>
+
+              <!-- Beginner-Friendly Top Quick Add -->
+              <form class="p-3 border-b space-y-2" style="border-color: var(--ym-border);" data-dadd="${k}">
+                <div class="flex items-center gap-1.5">
+                  <input type="text" placeholder="${placeholder}" class="ym-input py-2 text-xs flex-1" aria-label="Add task for ${label}" />
+                  <button type="submit" class="btn-primary px-3 h-[34px] text-xs shrink-0">Add</button>
+                </div>
+                ${(isToday || isTomorrow) ? `
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs muted">Size:</span>
+                    ${[[5,'Easy +5'],[10,'Normal +10'],[20,'Big +20']].map(([p, txt]) => `
+                      <button type="button" class="chip-btn ${quickPts === p ? 'active' : ''}" data-qpts="${p}">${txt}</button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </form>
+
+              <!-- Checklist Rows -->
+              <div class="p-2.5 flex-1 flex flex-col gap-0.5 min-h-[150px] max-h-[360px] overflow-y-auto thin-scroll">
+                ${list.length ? list.map(item => `
+                  <div class="task-item ${item.done ? 'done' : ''} group">
+                    <input type="checkbox" class="ym-check" data-dcheck="${esc(item.id)}" ${item.done ? 'checked' : ''} aria-label="Complete ${esc(item.title)}" />
+                    <button type="button" class="flex-1 min-w-0 text-left bg-transparent border-0 p-0 cursor-pointer flex items-center justify-between gap-2" data-dedit="${esc(item.id)}">
+                      <span class="task-text text-[13px] break-words">${esc(item.title)}</span>
+                      <span class="text-xs num font-medium shrink-0" style="color: ${item.done ? 'var(--ym-success)' : 'var(--ym-muted)'};">${item.done ? '+' : ''}${item.points}</span>
+                    </button>
+                    ${!item.done ? `
+                      <button type="button" class="w-6 h-6 rounded-md hover:bg-[var(--ym-card)] muted text-xs shrink-0 cursor-pointer opacity-70 hover:opacity-100" data-dmove="${esc(item.id)}" data-to="${nextDayKey}" title="Move to ${relativeDayLabel(nextDayKey)}" aria-label="Move to ${relativeDayLabel(nextDayKey)}">→</button>
+                    ` : ''}
+                  </div>
+                `).join('') : `
+                  <div class="flex-1 flex flex-col items-center justify-center py-6 text-center gap-2.5">
+                    <p class="text-xs muted">${isTomorrow ? 'Plan tomorrow in seconds — write above or tap an idea:' : 'No tasks yet for this day.'}</p>
+                    ${(isTomorrow || isToday) ? `
+                      <div class="flex flex-wrap justify-center gap-1.5">
+                        ${STARTER_IDEAS.slice(0, 3).map((idea, idx) => `
+                          <button type="button" class="chip-btn" data-add-idea-to="${k}" data-idea-idx="${idx}">+ ${esc(idea.title)}</button>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `}
+              </div>
+
+              <!-- Carry-over unfinished button -->
+              ${(openCount > 0 && (isToday || isPast)) ? `
+                <div class="px-3 pb-2">
+                  <button type="button" class="w-full py-1.5 px-2.5 rounded-lg text-xs font-medium cursor-pointer transition-colors hover:opacity-90" style="background: var(--ym-gold-soft); color: var(--ym-gold);" data-carry="${k}" data-to="${isPast ? TODAY_KEY : TOMORROW_KEY}">
+                    Move ${openCount} unfinished → ${isPast ? 'Today' : 'Tomorrow'}
+                  </button>
+                </div>
+              ` : ''}
+
+              <!-- Quick Day Note + Automatic Remark Footer -->
+              <div class="px-3.5 py-2.5 border-t space-y-1.5" style="border-color: var(--ym-border); background: color-mix(in srgb, var(--ym-surface) 45%, var(--ym-card));">
+                <input type="text" value="${esc(note)}" placeholder="Short note about this day..." class="w-full bg-transparent border-0 p-0 text-xs focus:outline-none placeholder:opacity-70" style="color: var(--ym-fg);" data-dnote="${k}" aria-label="Note for ${label}" />
+                <div class="flex items-center justify-between text-xs muted">
+                  <span>${esc(dayRemark(done, total, isTomorrow))}</span>
+                  <span class="font-semibold num" style="color: var(--ym-fg);">+${pts} pts</span>
+                </div>
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        el.innerHTML = `
+          ${toolbar}
+          ${ideasStrip}
+          <div class="${layout === 'week' ? 'daily-week-scroll thin-scroll' : 'daily-grid-3'} fade-up">${colsHTML}</div>
+        `;
+
+        // Events
+        el.querySelectorAll('[data-dlayout]').forEach(b => b.addEventListener('click', () => {
+          state.dailyLayout = b.dataset.dlayout;
+          saveState();
+          renderDaily(computeMetrics(state.activeYear));
+        }));
+        document.getElementById('d-prev').addEventListener('click', () => {
+          state.dailyAnchor = addDays(anchor, layout === 'week' ? -7 : -1);
+          saveState();
+          renderDaily(computeMetrics(state.activeYear));
+        });
+        document.getElementById('d-next').addEventListener('click', () => {
+          state.dailyAnchor = addDays(anchor, layout === 'week' ? 7 : 1);
+          saveState();
+          renderDaily(computeMetrics(state.activeYear));
+        });
+        document.getElementById('d-today').addEventListener('click', () => {
+          state.dailyAnchor = TODAY_KEY;
+          state.activeYear = TODAY.getFullYear();
+          saveState();
+          renderAll();
+        });
+        document.getElementById('d-picker').addEventListener('change', (e) => {
+          if (e.target.value) {
+            state.dailyAnchor = e.target.value;
+            state.activeYear = Number(e.target.value.slice(0, 4)) || state.activeYear;
+            saveState();
+            renderAll();
+          }
+        });
+        document.getElementById('btn-ideas-toggle').addEventListener('click', () => {
+          state.showIdeas = !state.showIdeas;
+          saveState();
+          renderDaily(computeMetrics(state.activeYear));
+        });
+        document.getElementById('btn-go-monthly').addEventListener('click', () => {
+          state.activeView = 'monthly';
+          saveState();
+          renderAll();
+        });
+        el.querySelectorAll('[data-qpts]').forEach(b => b.addEventListener('click', () => {
+          state.dailyQuickPts = Number(b.dataset.qpts);
+          saveState();
+          el.querySelectorAll('[data-qpts]').forEach(x => x.classList.toggle('active', Number(x.dataset.qpts) === state.dailyQuickPts));
+        }));
+        el.querySelectorAll('[data-add-idea]').forEach(b => b.addEventListener('click', () => {
+          const idea = STARTER_IDEAS[Number(b.dataset.addIdea)];
+          pushUndo();
+          state.dailyTasks.push({ id: uid('d'), date: TOMORROW_KEY, title: idea.title, category: idea.category, points: idea.points, done: false, remark: '' });
+          saveState(); celebrateChanges(); renderAll();
+          showToast('Added to Tomorrow', `${idea.title} · +${idea.points} pts`, 'primary');
+        }));
+        el.querySelectorAll('[data-add-idea-to]').forEach(b => b.addEventListener('click', () => {
+          const idea = STARTER_IDEAS[Number(b.dataset.ideaIdx)];
+          const dest = b.dataset.addIdeaTo;
+          pushUndo();
+          state.dailyTasks.push({ id: uid('d'), date: dest, title: idea.title, category: idea.category, points: idea.points, done: false, remark: '' });
+          saveState(); celebrateChanges(); renderAll();
+          showToast(`Added to ${relativeDayLabel(dest)}`, idea.title, 'primary');
+        }));
+
+        el.querySelectorAll('[data-dadd]').forEach(form => form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = form.querySelector('input');
+          const title = inp.value.trim();
+          if (!title) return;
+          const date = form.dataset.dadd;
+          const pts = Number(state.dailyQuickPts) || 10;
+          pushUndo();
+          state.dailyTasks.push({ id: uid('d'), date, title, category: 'Personal', points: pts, done: false, remark: '' });
+          saveState();
+          celebrateChanges();
+          renderAll();
+          showToast(`Added to ${relativeDayLabel(date)}`, `${title} · ${pts} pts`, 'primary');
+        }));
+
+        el.querySelectorAll('[data-dcheck]').forEach(cb => cb.addEventListener('change', (e) => {
+          const item = state.dailyTasks.find(x => x.id === cb.dataset.dcheck);
+          if (!item) return;
+          pushUndo();
+          item.done = e.target.checked;
+          if (item.done) {
+            // Auto-sync daily check onto the yearly calendar!
+            state.dailyChecks[item.date] = true;
+            showToast(`+${item.points} pts earned`, item.title, 'success');
+          }
+          saveState();
+          celebrateChanges();
+          renderAll();
+        }));
+
+        el.querySelectorAll('[data-dedit]').forEach(b => b.addEventListener('click', () => openDailyTaskModal(b.dataset.dedit)));
+
+        el.querySelectorAll('[data-dmove]').forEach(b => b.addEventListener('click', () => {
+          const item = state.dailyTasks.find(x => x.id === b.dataset.dmove);
+          if (!item) return;
+          const to = b.dataset.to;
+          pushUndo();
+          item.date = to;
+          saveState(); celebrateChanges(); renderAll();
+          showToast(`Moved to ${relativeDayLabel(to)}`, item.title, 'muted');
+        }));
+
+        el.querySelectorAll('[data-carry]').forEach(b => b.addEventListener('click', () => {
+          const from = b.dataset.carry, to = b.dataset.to;
+          const moving = state.dailyTasks.filter(x => x.date === from && !x.done);
+          if (!moving.length) return;
+          pushUndo();
+          moving.forEach(x => { x.date = to; });
+          saveState(); celebrateChanges(); renderAll();
+          showToast(`Moved ${moving.length} task${moving.length===1?'':'s'} to ${relativeDayLabel(to)}`, 'Pick up right where you left off.', 'primary');
+        }));
+
+        el.querySelectorAll('[data-dnote]').forEach(inp => {
+          const save = () => {
+            const k = inp.dataset.dnote;
+            const v = inp.value.trim();
+            if ((state.dailyNotes[k] || '') === v) return;
+            if (v) state.dailyNotes[k] = v; else delete state.dailyNotes[k];
+            saveState();
+          };
+          inp.addEventListener('blur', save);
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { inp.blur(); showToast('Daily note saved', '', 'muted'); } });
+        });
+      }
+
+      /* ---------------- View 2: MONTHLY GOALS (Separate 12-Month Board!) ---------------- */
+      function renderMonthly(m) {
+        const el = document.getElementById('view-monthly');
         const layout = state.layoutMode || 'grid';
         const f = state.filters;
         const q = (f.search || '').trim().toLowerCase();
@@ -1010,27 +1421,28 @@
           visible = m.months.slice(qi * 3, qi * 3 + 3);
           wrapClass = 'months-grid cols-3';
         }
-
         const activeFilterCount = (f.category !== 'All' ? 1 : 0) + (f.status !== 'All' ? 1 : 0) + (q ? 1 : 0);
 
         const toolbar = `
           <div class="space-y-3 mb-4">
             <div class="flex flex-wrap items-center justify-between gap-2.5">
-              <div class="seg overflow-x-auto max-w-full" role="group" aria-label="Year layout">
-                ${[['grid','All 12 Grid'],['scroll','Scroll Row'],['Q1','Q1'],['Q2','Q2'],['Q3','Q3'],['Q4','Q4']].map(([k, lbl]) => `
-                  <button class="seg-item ${layout === k ? 'active' : ''}" data-layout="${k}">${lbl}</button>
-                `).join('')}
+              <div>
+                <h2 class="text-base font-bold">Monthly Goals (${state.activeYear})</h2>
+                <p class="text-xs muted">Big-picture milestones across all 12 months. Use <strong>Daily</strong> for day-to-day lists.</p>
               </div>
-
-              <button id="btn-toggle-filters" class="btn-ghost h-8 px-3 text-xs inline-flex items-center gap-1.5">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-                <span>Filters${activeFilterCount ? ` (${activeFilterCount})` : ''}</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="seg overflow-x-auto max-w-full" role="group" aria-label="Year layout">
+                  ${[['grid','All 12'],['scroll','Scroll'],['Q1','Q1'],['Q2','Q2'],['Q3','Q3'],['Q4','Q4']].map(([k, lbl]) => `
+                    <button class="seg-item ${layout === k ? 'active' : ''}" data-layout="${k}">${lbl}</button>
+                  `).join('')}
+                </div>
+                <button id="btn-toggle-filters" class="btn-ghost h-8 px-3 text-xs">Filters${activeFilterCount ? ` (${activeFilterCount})` : ''}</button>
+              </div>
             </div>
 
             ${state.showFilters ? `
               <div class="card p-3 flex flex-wrap items-center gap-2.5 fade-up">
-                <input id="f-search" type="search" value="${esc(f.search)}" placeholder="Search tasks or notes..." class="ym-input flex-1 min-w-[180px] py-1.5 text-xs" />
+                <input id="f-search" type="search" value="${esc(f.search)}" placeholder="Search monthly goals..." class="ym-input flex-1 min-w-[180px] py-1.5 text-xs" />
                 <select id="f-cat" class="ym-select w-auto py-1.5 text-xs">
                   <option value="All" ${f.category === 'All' ? 'selected' : ''}>All categories</option>
                   ${CATEGORIES.map(c => `<option value="${c.id}" ${f.category === c.id ? 'selected' : ''}>${c.label}</option>`).join('')}
@@ -1049,7 +1461,6 @@
         const cards = visible.map(mo => {
           const isNow = state.activeYear === TODAY.getFullYear() && mo.index === TODAY.getMonth();
           const isPerfect = mo.total > 0 && mo.done === mo.total;
-
           const items = mo.tasks.filter(t => {
             if (f.category !== 'All' && t.category !== f.category) return false;
             if (f.status === 'Open' && t.done) return false;
@@ -1060,11 +1471,10 @@
 
           return `
             <section class="card flex flex-col overflow-hidden" style="${isNow ? 'border-color: color-mix(in srgb, var(--ym-primary) 55%, var(--ym-border));' : ''}">
-              <!-- Clean Month Header -->
               <div class="px-4 pt-3.5 pb-3 border-b" style="border-color: var(--ym-border); ${isNow ? 'background: var(--ym-primary-soft);' : ''}">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
-                    <h2 class="text-sm font-bold tracking-tight truncate">${mo.name}</h2>
+                    <h3 class="text-sm font-bold tracking-tight truncate">${mo.name}</h3>
                     ${isNow ? `<span class="text-xs px-1.5 py-0.5 rounded-md font-semibold" style="background: var(--ym-primary); color: var(--ym-primary-fg);">Now</span>` : ''}
                     ${isPerfect ? `<span class="text-xs px-1.5 py-0.5 rounded-md font-semibold" style="background: var(--ym-success-soft); color: var(--ym-success);">100%</span>` : ''}
                   </div>
@@ -1075,8 +1485,7 @@
                 </div>
               </div>
 
-              <!-- Spacious Checklist Items -->
-              <div class="p-2 flex-1 flex flex-col gap-0.5 min-h-[120px] max-h-[290px] overflow-y-auto thin-scroll">
+              <div class="p-2 flex-1 flex flex-col gap-0.5 min-h-[120px] max-h-[280px] overflow-y-auto thin-scroll">
                 ${items.length ? items.map(t => `
                   <div class="task-item ${t.done ? 'done' : ''}">
                     <input type="checkbox" class="ym-check" data-check="${esc(t.id)}" ${t.done ? 'checked' : ''} aria-label="Complete ${esc(t.title)}" />
@@ -1085,12 +1494,11 @@
                       <span class="text-xs num shrink-0 font-medium" style="color: ${t.done ? 'var(--ym-success)' : 'var(--ym-muted)'};">${t.done ? '+' : ''}${t.points}</span>
                     </button>
                   </div>
-                `).join('') : `<div class="flex-1 flex items-center justify-center py-6 text-xs muted">${mo.tasks.length ? 'No match' : 'Nothing scheduled yet'}</div>`}
+                `).join('') : `<div class="flex-1 flex items-center justify-center py-6 text-xs muted">${mo.tasks.length ? 'No match' : 'No goals yet'}</div>`}
               </div>
 
-              <!-- Quick Inline Add + Short Remark -->
               <form class="px-3 py-2 border-t flex items-center gap-1.5" style="border-color: var(--ym-border);" data-qadd="${mo.index}">
-                <input type="text" placeholder="+ Add task..." class="ym-input py-1.5 text-xs flex-1 border-transparent" style="background: var(--ym-surface);" aria-label="Add task to ${mo.name}" />
+                <input type="text" placeholder="+ Add monthly goal..." class="ym-input py-1.5 text-xs flex-1 border-transparent" style="background: var(--ym-surface);" aria-label="Add goal to ${mo.name}" />
               </form>
               <div class="px-4 py-2 text-xs muted flex items-center justify-between border-t" style="border-color: var(--ym-border); background: color-mix(in srgb, var(--ym-surface) 45%, var(--ym-card));">
                 <span>${esc(mo.remark)}</span>
@@ -1102,30 +1510,22 @@
 
         el.innerHTML = toolbar + `<div class="${wrapClass} fade-up">${cards}</div>`;
 
-        el.querySelectorAll('[data-layout]').forEach(b => b.addEventListener('click', () => {
-          state.layoutMode = b.dataset.layout;
-          saveState();
-          renderChecklist(computeMetrics(state.activeYear));
-        }));
-        document.getElementById('btn-toggle-filters').addEventListener('click', () => {
-          state.showFilters = !state.showFilters;
-          saveState();
-          renderChecklist(computeMetrics(state.activeYear));
-        });
+        el.querySelectorAll('[data-layout]').forEach(b => b.addEventListener('click', () => { state.layoutMode = b.dataset.layout; saveState(); renderMonthly(computeMetrics(state.activeYear)); }));
+        document.getElementById('btn-toggle-filters').addEventListener('click', () => { state.showFilters = !state.showFilters; saveState(); renderMonthly(computeMetrics(state.activeYear)); });
         const fs = document.getElementById('f-search');
         if (fs) fs.addEventListener('input', (e) => {
           state.filters.search = e.target.value;
           const pos = e.target.selectionStart;
-          renderChecklist(computeMetrics(state.activeYear));
+          renderMonthly(computeMetrics(state.activeYear));
           const nf = document.getElementById('f-search');
           if (nf) { nf.focus(); try { nf.setSelectionRange(pos, pos); } catch {} }
         });
         const fc = document.getElementById('f-cat');
-        if (fc) fc.addEventListener('change', (e) => { state.filters.category = e.target.value; renderChecklist(computeMetrics(state.activeYear)); });
+        if (fc) fc.addEventListener('change', (e) => { state.filters.category = e.target.value; renderMonthly(computeMetrics(state.activeYear)); });
         const fst = document.getElementById('f-status');
-        if (fst) fst.addEventListener('change', (e) => { state.filters.status = e.target.value; renderChecklist(computeMetrics(state.activeYear)); });
+        if (fst) fst.addEventListener('change', (e) => { state.filters.status = e.target.value; renderMonthly(computeMetrics(state.activeYear)); });
         const fr = document.getElementById('f-reset');
-        if (fr) fr.addEventListener('click', () => { state.filters = { search:'', category:'All', status:'All' }; renderChecklist(computeMetrics(state.activeYear)); });
+        if (fr) fr.addEventListener('click', () => { state.filters = { search:'', category:'All', status:'All' }; renderMonthly(computeMetrics(state.activeYear)); });
 
         el.querySelectorAll('[data-check]').forEach(cb => cb.addEventListener('change', (e) => {
           const t = state.tasks.find(x => x.id === cb.dataset.check);
@@ -1137,7 +1537,7 @@
           celebrateChanges();
           renderAll();
         }));
-        el.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openTaskModal(b.dataset.edit)));
+        el.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openMonthlyTaskModal(b.dataset.edit)));
         el.querySelectorAll('[data-qadd]').forEach(form => form.addEventListener('submit', (e) => {
           e.preventDefault();
           const inp = form.querySelector('input');
@@ -1145,17 +1545,17 @@
           if (!title) return;
           const mIdx = Number(form.dataset.qadd);
           pushUndo();
-          state.tasks.push({ id: uid('t'), year: state.activeYear, month: mIdx, day: null, title, category: state.filters.category !== 'All' ? state.filters.category : 'Personal', points: 15, done: false, remark: '' });
-          saveState();
-          renderAll();
-          showToast(`Added to ${MONTHS[mIdx]}`, `${title} · 15 pts`, 'primary');
+          state.tasks.push({ id: uid('t'), year: state.activeYear, month: mIdx, day: null, title, category: state.filters.category !== 'All' ? state.filters.category : 'Personal', points: 20, done: false, remark: '' });
+          saveState(); renderAll();
+          showToast(`Added to ${MONTHS[mIdx]}`, `${title} · 20 pts`, 'primary');
         }));
       }
 
-      /* ---------------- View 2: Calendar (12-Month Day Checkboxes) ---------------- */
+      /* ---------------- View 3: CALENDAR (Check days OR jump to Daily!) ---------------- */
       function renderCalendar(m) {
         const el = document.getElementById('view-calendar');
         const y = state.activeYear;
+        const mode = state.calMode || 'check';
 
         const cards = m.months.map(mo => {
           const isNow = y === TODAY.getFullYear() && mo.index === TODAY.getMonth();
@@ -1163,18 +1563,25 @@
           const dim = daysInMonth(y, mo.index);
           const dueMap = {};
           mo.tasks.forEach(t => { if (t.day) dueMap[t.day] = (dueMap[t.day] || 0) + 1; });
+          const dailyTaskMap = {};
+          state.dailyTasks.forEach(dt => {
+            if (dt.date && dt.date.startsWith(`${y}-${pad2(mo.index+1)}-`)) {
+              const dayN = Number(dt.date.slice(8, 10));
+              dailyTaskMap[dayN] = (dailyTaskMap[dayN] || 0) + 1;
+            }
+          });
 
           const blanks = '<div></div>'.repeat(first);
           const days = Array.from({ length: dim }, (_, i) => {
             const d = i + 1;
             const k = dKey(y, mo.index, d);
             const checked = !!state.dailyChecks[k];
-            const isToday = y === TODAY.getFullYear() && mo.index === TODAY.getMonth() && d === TODAY.getDate();
-            const hasDue = !!dueMap[d];
+            const isToday = k === TODAY_KEY;
+            const dotCount = (dueMap[d] || 0) + (dailyTaskMap[d] || 0);
             return `
-              <button type="button" class="cal-day ${checked ? 'checked' : ''} ${isToday ? 'today' : ''}" data-day="${k}" aria-pressed="${checked}" title="${mo.name} ${d}${hasDue ? ` · ${dueMap[d]} goal(s)` : ''}">
+              <button type="button" class="cal-day ${checked ? 'checked' : ''} ${isToday ? 'today' : ''}" data-day="${k}" aria-pressed="${checked}" title="${mo.name} ${d}${dotCount ? ` · ${dotCount} task(s)` : ''}">
                 <span>${d}</span>
-                ${hasDue ? `<span class="w-1.5 h-1.5 rounded-full absolute bottom-1" style="background:${checked ? 'var(--ym-primary-fg)' : 'var(--ym-gold)'};"></span>` : ''}
+                ${dotCount ? `<span class="w-1.5 h-1.5 rounded-full absolute bottom-1" style="background:${checked ? 'var(--ym-primary-fg)' : 'var(--ym-gold)'};"></span>` : ''}
               </button>
             `;
           }).join('');
@@ -1183,11 +1590,11 @@
             <article class="card overflow-hidden">
               <div class="px-4 py-3 border-b flex items-center justify-between" style="border-color: var(--ym-border); ${isNow ? 'background: var(--ym-primary-soft);' : ''}">
                 <h2 class="text-sm font-bold">${mo.name}</h2>
-                <span class="text-xs num font-semibold" style="color:${mo.dailyCount ? 'var(--ym-primary)' : 'var(--ym-muted)'};">${mo.dailyCount}/${dim} days · +${mo.dailyPts}</span>
+                <span class="text-xs num font-semibold" style="color:${mo.dailyCount ? 'var(--ym-primary)' : 'var(--ym-muted)'};">${mo.dailyCount}/${dim}d · +${mo.dailyPts}</span>
               </div>
               <div class="p-3">
                 <div class="grid grid-cols-7 gap-1 mb-1.5 text-center text-xs muted font-semibold">
-                  ${WEEKDAYS.map(w => `<div>${w}</div>`).join('')}
+                  ${WEEKDAYS_1.map(w => `<div>${w}</div>`).join('')}
                 </div>
                 <div class="grid grid-cols-7 gap-1">${blanks}${days}</div>
               </div>
@@ -1197,11 +1604,14 @@
 
         el.innerHTML = `
           <div class="fade-up space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs muted">
-              <span>Tap any date to check it off and earn <strong style="color:var(--ym-fg);">+${state.settings.dailyPointValue} pts</strong> toward your leaderboard score.</span>
-              <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="seg" role="group" aria-label="Calendar click action">
+                <button class="seg-item ${mode === 'check' ? 'active' : ''}" data-calmode="check">Tap to check day (+${state.settings.dailyPointValue} pts)</button>
+                <button class="seg-item ${mode === 'open' ? 'active' : ''}" data-calmode="open">Tap to open day’s list</button>
+              </div>
+              <div class="flex items-center gap-4 text-xs muted">
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded" style="background:var(--ym-primary);"></span> Checked</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:var(--ym-gold);"></span> Goal due</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:var(--ym-gold);"></span> Has tasks</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2" style="border-color:var(--ym-gold);"></span> Today</span>
               </div>
             </div>
@@ -1209,8 +1619,20 @@
           </div>
         `;
 
+        el.querySelectorAll('[data-calmode]').forEach(b => b.addEventListener('click', () => {
+          state.calMode = b.dataset.calmode;
+          saveState();
+          renderCalendar(computeMetrics(state.activeYear));
+        }));
         el.querySelectorAll('[data-day]').forEach(btn => btn.addEventListener('click', () => {
           const k = btn.dataset.day;
+          if (state.calMode === 'open') {
+            state.dailyAnchor = k;
+            state.activeView = 'daily';
+            saveState();
+            renderAll();
+            return;
+          }
           pushUndo();
           if (state.dailyChecks[k]) delete state.dailyChecks[k];
           else {
@@ -1223,11 +1645,10 @@
         }));
       }
 
-      /* ---------------- View 3: Leaderboard & Achievements ---------------- */
+      /* ---------------- View 4: LEADERBOARD & ACHIEVEMENTS ---------------- */
       function renderLeaderboard(m) {
         const el = document.getElementById('view-leaderboard');
         const top3 = m.standings.slice(0, 3);
-        // Podium order: 2nd, 1st, 3rd on desktop
         const podiumOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
 
         const podiumHTML = podiumOrder.map(p => {
@@ -1250,19 +1671,13 @@
         }).join('');
 
         const maxScore = Math.max(100, ...m.standings.map(s => s.score));
-
         const rowsHTML = m.standings.map(s => {
           const diff = s.score - m.totalScore;
-          const diffLabel = s.isYou
-            ? 'You'
-            : diff > 0
-              ? `${diff} pts ahead`
-              : `${Math.abs(diff)} pts behind`;
+          const diffLabel = s.isYou ? 'You' : diff > 0 ? `${diff} pts ahead` : `${Math.abs(diff)} pts behind`;
           const diffColor = s.isYou ? 'var(--ym-primary)' : diff > 0 ? 'var(--ym-coral)' : 'var(--ym-success)';
           const barW = Math.max(4, Math.round((s.score / maxScore) * 100));
-
           return `
-            <div class="rounded-xl border px-3.5 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 transition-colors ${s.isYou ? 'leader-you' : ''}" style="border-color: var(--ym-border); background: ${s.isYou ? '' : 'var(--ym-bg)'};">
+            <div class="rounded-xl border px-3.5 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 ${s.isYou ? 'leader-you' : ''}" style="border-color: var(--ym-border); background: ${s.isYou ? '' : 'var(--ym-bg)'};">
               <div class="w-7 text-center font-bold text-sm num shrink-0" style="color:${s.rank === 1 ? 'var(--ym-gold)' : 'var(--ym-muted)'};">#${s.rank}</div>
               <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0" style="background:${s.color}; color:#FFFFFF;">${esc(initials(s.name))}</div>
               <div class="min-w-0 flex-1">
@@ -1279,11 +1694,9 @@
                 <div class="text-sm font-bold num">${s.score.toLocaleString()} pts</div>
                 <div class="text-xs font-medium num" style="color:${diffColor};">${diffLabel}</div>
               </div>
-              ${!s.isYou ? `
-                <button type="button" class="text-xs muted hover:underline cursor-pointer shrink-0" data-edit-rival="${esc(s.id)}">Edit</button>
-              ` : `
-                <button type="button" class="text-xs font-medium hover:underline cursor-pointer shrink-0" style="color:var(--ym-primary);" id="lb-edit-me">Rename</button>
-              `}
+              ${!s.isYou
+                ? `<button type="button" class="text-xs muted hover:underline cursor-pointer shrink-0" data-edit-rival="${esc(s.id)}">Edit</button>`
+                : `<button type="button" class="text-xs font-medium hover:underline cursor-pointer shrink-0" style="color:var(--ym-primary);" id="lb-edit-me">Rename</button>`}
             </div>
           `;
         }).join('');
@@ -1308,33 +1721,21 @@
 
         el.innerHTML = `
           <div class="space-y-6 fade-up">
-            <!-- Header Row -->
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-lg font-bold tracking-tight">Annual League Leaderboard (${state.activeYear})</h2>
-                <p class="text-xs muted mt-0.5">
-                  ${m.nextRival ? `Earn <strong>${m.gapToNext} more pts</strong> to overtake <strong>${esc(m.nextRival.name)}</strong> for #${m.nextRival.rank}!` : `You hold #1! Stay ahead by checking off tasks and daily streaks.`}
-                </p>
+                <p class="text-xs muted mt-0.5">${m.nextRival ? `Earn <strong>${m.gapToNext} more pts</strong> to overtake <strong>${esc(m.nextRival.name)}</strong> for #${m.nextRival.rank}!` : `You hold #1! Stay ahead with daily checkmarks.`}</p>
               </div>
-              <button type="button" id="btn-add-rival" class="btn-primary h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                Add rival
-              </button>
+              <button type="button" id="btn-add-rival" class="btn-primary h-9 px-3.5 text-xs inline-flex items-center gap-1.5">+ Add rival</button>
             </div>
-
-            <!-- Top 3 Podium -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">${podiumHTML}</div>
-
-            <!-- Full Standings -->
             <div class="card p-4 sm:p-5 space-y-2.5">
               <div class="flex items-center justify-between pb-1">
                 <h3 class="text-sm font-bold">Full Standings (${m.standings.length})</h3>
-                <span class="text-xs muted">Updates live as you check off tasks</span>
+                <span class="text-xs muted">Updates live with Daily &amp; Monthly progress</span>
               </div>
               ${rowsHTML}
             </div>
-
-            <!-- Achievements & Bonus Points -->
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1354,11 +1755,9 @@
         el.querySelectorAll('[data-edit-rival]').forEach(b => b.addEventListener('click', () => openRivalModal(b.dataset.editRival)));
       }
 
-      /* ---------------- View 4: Scorecard & Habits ---------------- */
+      /* ---------------- View 5: SCORECARD & HABITS ---------------- */
       function renderScore(m) {
         const el = document.getElementById('view-score');
-
-        // Crisp SVG monthly chart
         const maxPts = Math.max(40, ...m.months.map(x => x.totalPts));
         const W = 740, H = 200, pL = 38, pR = 10, pT = 18, pB = 30;
         const cW = W - pL - pR, cH = H - pT - pB, slot = cW / 12, bW = Math.min(34, slot * 0.6);
@@ -1374,10 +1773,9 @@
           const x = pL + i * slot + (slot - bW) / 2;
           const y = pT + cH - h;
           const perfect = mo.total > 0 && mo.done === mo.total;
-          const fill = perfect ? 'var(--ym-success)' : 'var(--ym-primary)';
           return `<g>
-            <title>${mo.name}: ${mo.totalPts} pts (${mo.done}/${mo.total} done)</title>
-            <rect x="${x}" y="${y}" width="${bW}" height="${h}" rx="5" fill="${fill}" opacity="${mo.totalPts ? 0.92 : 0.2}" />
+            <title>${mo.name}: ${mo.totalPts} pts (Goals ${mo.done}/${mo.total}, Daily +${mo.mDailyPts})</title>
+            <rect x="${x}" y="${y}" width="${bW}" height="${h}" rx="5" fill="${perfect ? 'var(--ym-success)' : 'var(--ym-primary)'}" opacity="${mo.totalPts ? 0.92 : 0.2}" />
             ${mo.totalPts ? `<text x="${x+bW/2}" y="${Math.max(12, y-5)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ym-fg)">${mo.totalPts}</text>` : ''}
             <text x="${x+bW/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ym-muted)">${mo.short}</text>
           </g>`;
@@ -1421,7 +1819,6 @@
 
         el.innerHTML = `
           <div class="space-y-5 fade-up">
-            <!-- Top Stats + Chart -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <div class="card p-5 space-y-4">
                 <div class="flex items-start justify-between">
@@ -1433,7 +1830,8 @@
                   <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl num" style="background:var(--ym-primary-soft); color:var(--ym-primary);">${m.gradeInfo.grade}</div>
                 </div>
                 <div class="space-y-2 text-xs num">
-                  <div class="flex justify-between"><span class="muted">Completed tasks</span><strong>+${m.taskPoints}</strong></div>
+                  <div class="flex justify-between"><span class="muted">Daily tasks (${m.dailyDone}/${m.dailyTotal})</span><strong style="color:var(--ym-primary);">+${m.dailyTaskPoints}</strong></div>
+                  <div class="flex justify-between"><span class="muted">Monthly goals (${m.doneTasks}/${m.totalTasks})</span><strong>+${m.taskPoints}</strong></div>
                   <div class="flex justify-between"><span class="muted">Achievement bonuses</span><strong style="color:var(--ym-success);">+${m.bonusPoints}</strong></div>
                   <div class="flex justify-between"><span class="muted">Recurring habits</span><strong>+${m.habitPoints}</strong></div>
                   <div class="flex justify-between"><span class="muted">Calendar days (${m.dailyChecksCount})</span><strong>+${m.dailyPoints}</strong></div>
@@ -1452,7 +1850,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <h2 class="text-sm font-bold">Monthly Points (${state.activeYear})</h2>
-                    <p class="text-xs muted">Tasks, habits, and calendar checkmarks combined.</p>
+                    <p class="text-xs muted">Daily tasks, monthly goals, habits, and calendar days combined.</p>
                   </div>
                   <div class="flex items-center gap-3 text-xs muted">
                     <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--ym-primary);"></span> Active</span>
@@ -1465,12 +1863,11 @@
               </div>
             </div>
 
-            <!-- Recurring Habits Matrix -->
             <div class="card overflow-hidden">
               <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--ym-border);">
                 <div>
                   <h2 class="text-sm font-bold">Recurring Habits Matrix</h2>
-                  <p class="text-xs muted">Check off monthly habits across the year (+10 pts each by default).</p>
+                  <p class="text-xs muted">Check off monthly habits across the year (+10 pts each).</p>
                 </div>
                 <button type="button" id="btn-add-habit" class="btn-ghost h-8 px-3 text-xs">+ Add habit</button>
               </div>
@@ -1488,7 +1885,6 @@
               </div>
             </div>
 
-            <!-- Month Remarks Log -->
             <div class="card overflow-hidden">
               <div class="px-5 py-3.5 border-b" style="border-color: var(--ym-border);">
                 <h2 class="text-sm font-bold">Monthly Remarks &amp; Reflections</h2>
@@ -1498,7 +1894,7 @@
                   <thead>
                     <tr style="background: var(--ym-surface);">
                       <th class="px-4 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Month</th>
-                      <th class="px-3 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Completion</th>
+                      <th class="px-3 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Goals Done</th>
                       <th class="px-3 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Score</th>
                       <th class="px-3 py-2 text-xs font-semibold muted border-b" style="border-color: var(--ym-border);">Remark</th>
                       <th class="px-4 py-2 border-b" style="border-color: var(--ym-border);"></th>
@@ -1539,17 +1935,119 @@
         document.getElementById('modal-box').innerHTML = '';
       }
 
-      function openTaskModal(id = null) {
+      // Unified Quick Add Modal (Daily Task OR Monthly Goal!)
+      function openUnifiedAddModal() {
+        const defaultKind = state.activeView === 'monthly' ? 'monthly' : 'daily';
+        if (defaultKind === 'monthly') openMonthlyTaskModal(null);
+        else openDailyTaskModal(null, TOMORROW_KEY);
+      }
+
+      function openDailyTaskModal(id = null, defaultDate = TODAY_KEY) {
+        const ex = id ? state.dailyTasks.find(t => t.id === id) : null;
+        const t = ex || { title:'', date: defaultDate, category:'Personal', points:10, done:false, remark:'' };
+        openModal(`
+          <form id="m-dtask" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">${ex ? 'Edit Daily Task' : 'Add Task'}</h2>
+              <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
+            </div>
+            ${!ex ? `
+              <div class="seg w-full">
+                <button type="button" class="seg-item active flex-1">Daily To-Do</button>
+                <button type="button" id="switch-to-monthly" class="seg-item flex-1">Monthly Goal</button>
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-xs font-medium mb-1">Task title</label>
+              <input id="md-title" type="text" required value="${esc(t.title)}" placeholder="e.g. Read 20 pages before bed" class="ym-input" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Date</label>
+                <input id="md-date" type="date" required value="${t.date}" class="ym-input num" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Points</label>
+                <select id="md-pts" class="ym-select num">
+                  <option value="5" ${Number(t.points)===5?'selected':''}>Easy (+5 pts)</option>
+                  <option value="10" ${Number(t.points)===10?'selected':''}>Normal (+10 pts)</option>
+                  <option value="15" ${Number(t.points)===15?'selected':''}>Medium (+15 pts)</option>
+                  <option value="20" ${Number(t.points)===20?'selected':''}>Big (+20 pts)</option>
+                  <option value="30" ${Number(t.points)===30?'selected':''}>Major (+30 pts)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-medium mb-1">Category</label>
+                <select id="md-cat" class="ym-select">${CATEGORIES.map(c => `<option value="${c.id}" ${t.category===c.id?'selected':''}>${c.label}</option>`).join('')}</select>
+              </div>
+              <label class="flex items-center gap-2 h-[37px] px-3 rounded-lg border cursor-pointer text-xs font-medium" style="border-color:var(--ym-border); background:var(--ym-bg);">
+                <input id="md-done" type="checkbox" class="ym-check" ${t.done?'checked':''} /> Completed
+              </label>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Note / remark (optional)</label>
+              <textarea id="md-rem" rows="2" class="ym-textarea" placeholder="Add a short note...">${esc(t.remark||'')}</textarea>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--ym-border);">
+              ${ex ? `<button type="button" id="md-del" class="text-xs font-medium cursor-pointer" style="color:var(--ym-danger);">Delete</button>` : '<span></span>'}
+              <div class="flex gap-2">
+                <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
+                <button type="submit" class="btn-primary h-8 px-4 text-xs">${ex ? 'Save' : 'Add task'}</button>
+              </div>
+            </div>
+          </form>
+        `);
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        const sw = document.getElementById('switch-to-monthly');
+        if (sw) sw.addEventListener('click', () => openMonthlyTaskModal(null));
+        const del = document.getElementById('md-del');
+        if (del) del.addEventListener('click', () => {
+          pushUndo(); state.dailyTasks = state.dailyTasks.filter(x => x.id !== ex.id);
+          saveState(); closeModal(); renderAll(); showToast('Task deleted', ex.title, 'muted');
+        });
+        document.getElementById('m-dtask').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('md-title').value.trim();
+          if (!title) return;
+          const date = document.getElementById('md-date').value || TODAY_KEY;
+          const points = Number(document.getElementById('md-pts').value) || 10;
+          const category = document.getElementById('md-cat').value;
+          const done = document.getElementById('md-done').checked;
+          const remark = document.getElementById('md-rem').value.trim();
+          pushUndo();
+          if (ex) {
+            const was = ex.done;
+            Object.assign(ex, { title, date, points, category, done, remark });
+            if (done) state.dailyChecks[date] = true;
+            if (!was && done) showToast(`+${points} pts earned`, title, 'success');
+          } else {
+            state.dailyTasks.push({ id: uid('d'), date, title, category, points, done, remark });
+            if (done) state.dailyChecks[date] = true;
+            showToast(`Added to ${relativeDayLabel(date)}`, `${title} · ${points} pts`, 'primary');
+          }
+          saveState(); closeModal(); celebrateChanges(); renderAll();
+        });
+      }
+
+      function openMonthlyTaskModal(id = null) {
         const ex = id ? state.tasks.find(t => t.id === id) : null;
         const t = ex || { title:'', month: state.activeYear === TODAY.getFullYear() ? TODAY.getMonth() : 0, day:'', category:'Personal', points:20, done:false, remark:'' };
         openModal(`
           <form id="m-task" class="p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold">${ex ? 'Edit Task' : 'New Task'}</h2>
+              <h2 class="text-base font-bold">${ex ? 'Edit Monthly Goal' : 'Add Task'}</h2>
               <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
             </div>
+            ${!ex ? `
+              <div class="seg w-full">
+                <button type="button" id="switch-to-daily" class="seg-item flex-1">Daily To-Do</button>
+                <button type="button" class="seg-item active flex-1">Monthly Goal</button>
+              </div>
+            ` : ''}
             <div>
-              <label class="block text-xs font-medium mb-1">Task title</label>
+              <label class="block text-xs font-medium mb-1">Goal title</label>
               <input id="mt-title" type="text" required value="${esc(t.title)}" placeholder="e.g. Finish annual report" class="ym-input" />
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1583,17 +2081,18 @@
               ${ex ? `<button type="button" id="mt-del" class="text-xs font-medium cursor-pointer" style="color:var(--ym-danger);">Delete</button>` : '<span></span>'}
               <div class="flex gap-2">
                 <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
-                <button type="submit" class="btn-primary h-8 px-4 text-xs">${ex ? 'Save' : 'Add task'}</button>
+                <button type="submit" class="btn-primary h-8 px-4 text-xs">${ex ? 'Save' : 'Add goal'}</button>
               </div>
             </div>
           </form>
         `);
         document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+        const sw = document.getElementById('switch-to-daily');
+        if (sw) sw.addEventListener('click', () => openDailyTaskModal(null, TOMORROW_KEY));
         const del = document.getElementById('mt-del');
         if (del) del.addEventListener('click', () => {
-          pushUndo();
-          state.tasks = state.tasks.filter(x => x.id !== ex.id);
-          saveState(); closeModal(); renderAll(); showToast('Task removed', ex.title, 'muted');
+          pushUndo(); state.tasks = state.tasks.filter(x => x.id !== ex.id);
+          saveState(); closeModal(); renderAll(); showToast('Goal removed', ex.title, 'muted');
         });
         document.getElementById('m-task').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -1602,7 +2101,7 @@
           const month = Number(document.getElementById('mt-month').value);
           const dayRaw = document.getElementById('mt-day').value.trim();
           const day = dayRaw ? Math.max(1, Math.min(daysInMonth(state.activeYear, month), Number(dayRaw))) : null;
-          const points = Math.max(1, Math.min(500, Number(document.getElementById('mt-pts').value) || 15));
+          const points = Math.max(1, Math.min(500, Number(document.getElementById('mt-pts').value) || 20));
           const category = document.getElementById('mt-cat').value;
           const done = document.getElementById('mt-done').checked;
           const remark = document.getElementById('mt-remark').value.trim();
@@ -1621,41 +2120,23 @@
 
       function openRivalModal(id = null) {
         const ex = id ? state.rivals.find(r => r.id === id) : null;
-        const r = ex || { name:'', tag:'Challenger', score:1350, donePct:72, streak:6, note:'', color:'#0F6E56' };
+        const r = ex || { name:'', tag:'Challenger', score:1400, donePct:72, streak:6, note:'', color:'#0F6E56' };
         openModal(`
           <form id="m-rival" class="p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold">${ex ? 'Edit Rival' : 'Add Rival to Compete With'}</h2>
+              <h2 class="text-base font-bold">${ex ? 'Edit Rival' : 'Add Rival'}</h2>
               <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
             </div>
-            <div>
-              <label class="block text-xs font-medium mb-1">Name</label>
-              <input id="mr-name" type="text" required value="${esc(r.name)}" placeholder="e.g. Siddharth or Pace Bot" class="ym-input" />
+            <div><label class="block text-xs font-medium mb-1">Name</label><input id="mr-name" type="text" required value="${esc(r.name)}" placeholder="e.g. Siddharth" class="ym-input" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-medium mb-1">Score (pts)</label><input id="mr-score" type="number" min="0" max="50000" required value="${r.score}" class="ym-input num" /></div>
+              <div><label class="block text-xs font-medium mb-1">Label</label><input id="mr-tag" type="text" value="${esc(r.tag)}" class="ym-input" /></div>
             </div>
             <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium mb-1">Current score (pts)</label>
-                <input id="mr-score" type="number" min="0" max="50000" required value="${r.score}" class="ym-input num" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium mb-1">Label / style</label>
-                <input id="mr-tag" type="text" value="${esc(r.tag)}" placeholder="e.g. Target Pace" class="ym-input" />
-              </div>
+              <div><label class="block text-xs font-medium mb-1">Completion %</label><input id="mr-pct" type="number" min="0" max="100" value="${r.donePct}" class="ym-input num" /></div>
+              <div><label class="block text-xs font-medium mb-1">Streak</label><input id="mr-streak" type="number" min="0" max="365" value="${r.streak}" class="ym-input num" /></div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium mb-1">Completion %</label>
-                <input id="mr-pct" type="number" min="0" max="100" value="${r.donePct}" class="ym-input num" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium mb-1">Streak</label>
-                <input id="mr-streak" type="number" min="0" max="365" value="${r.streak}" class="ym-input num" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-medium mb-1">Status note</label>
-              <input id="mr-note" type="text" value="${esc(r.note)}" placeholder="e.g. Checking off 3 goals every week" class="ym-input" />
-            </div>
+            <div><label class="block text-xs font-medium mb-1">Status note</label><input id="mr-note" type="text" value="${esc(r.note)}" class="ym-input" /></div>
             <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--ym-border);">
               ${ex ? `<button type="button" id="mr-del" class="text-xs font-medium cursor-pointer" style="color:var(--ym-danger);">Remove</button>` : '<span></span>'}
               <div class="flex gap-2">
@@ -1668,17 +2149,15 @@
         document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
         const del = document.getElementById('mr-del');
         if (del) del.addEventListener('click', () => {
-          pushUndo();
-          state.rivals = state.rivals.filter(x => x.id !== ex.id);
-          saveState(); closeModal(); syncBaselines(); renderAll(); showToast('Rival removed', ex.name, 'muted');
+          pushUndo(); state.rivals = state.rivals.filter(x => x.id !== ex.id);
+          saveState(); closeModal(); syncBaselines(); renderAll();
         });
         document.getElementById('m-rival').addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('mr-name').value.trim();
           if (!name) return;
           const payload = {
-            name,
-            score: Math.max(0, Number(document.getElementById('mr-score').value) || 0),
+            name, score: Math.max(0, Number(document.getElementById('mr-score').value) || 0),
             tag: document.getElementById('mr-tag').value.trim() || 'Challenger',
             donePct: Math.max(0, Math.min(100, Number(document.getElementById('mr-pct').value) || 0)),
             streak: Math.max(0, Number(document.getElementById('mr-streak').value) || 0),
@@ -1691,7 +2170,6 @@
             state.rivals.push({ id: uid('r'), color: palette[state.rivals.length % palette.length], ...payload });
           }
           saveState(); closeModal(); syncBaselines(); renderAll();
-          showToast(ex ? 'Rival updated' : 'New rival added!', name, 'primary');
         });
       }
 
@@ -1699,26 +2177,17 @@
         openModal(`
           <form id="m-prof" class="p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold">Your Profile &amp; Scoring Target</h2>
+              <h2 class="text-base font-bold">Profile &amp; Scoring Target</h2>
               <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
             </div>
-            <div>
-              <label class="block text-xs font-medium mb-1">Display name on Leaderboard</label>
-              <input id="mp-name" type="text" required value="${esc(state.userName)}" class="ym-input" />
-            </div>
+            <div><label class="block text-xs font-medium mb-1">Display name on Leaderboard</label><input id="mp-name" type="text" required value="${esc(state.userName)}" class="ym-input" /></div>
             <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium mb-1">Annual point target</label>
-                <input id="mp-target" type="number" min="100" max="50000" step="50" value="${state.settings.annualTarget}" class="ym-input num" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium mb-1">Points per day check</label>
-                <input id="mp-day" type="number" min="1" max="100" value="${state.settings.dailyPointValue}" class="ym-input num" />
-              </div>
+              <div><label class="block text-xs font-medium mb-1">Annual target</label><input id="mp-target" type="number" min="100" max="50000" step="50" value="${state.settings.annualTarget}" class="ym-input num" /></div>
+              <div><label class="block text-xs font-medium mb-1">Pts per day check</label><input id="mp-day" type="number" min="1" max="100" value="${state.settings.dailyPointValue}" class="ym-input num" /></div>
             </div>
             <div class="flex justify-end gap-2 pt-2 border-t" style="border-color:var(--ym-border);">
               <button type="button" data-close class="btn-ghost h-8 px-3 text-xs">Cancel</button>
-              <button type="submit" class="btn-primary h-8 px-4 text-xs">Save profile</button>
+              <button type="submit" class="btn-primary h-8 px-4 text-xs">Save</button>
             </div>
           </form>
         `);
@@ -1727,7 +2196,7 @@
           e.preventDefault();
           pushUndo();
           state.userName = document.getElementById('mp-name').value.trim() || 'You';
-          state.settings.annualTarget = Math.max(100, Number(document.getElementById('mp-target').value) || 2000);
+          state.settings.annualTarget = Math.max(100, Number(document.getElementById('mp-target').value) || 2200);
           state.settings.dailyPointValue = Math.max(1, Number(document.getElementById('mp-day').value) || 5);
           saveState(); closeModal(); renderAll(); showToast('Profile saved', '', 'success');
         });
@@ -1742,19 +2211,10 @@
               <h2 class="text-base font-bold">${ex ? 'Edit Habit' : 'New Recurring Habit'}</h2>
               <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
             </div>
-            <div>
-              <label class="block text-xs font-medium mb-1">Habit name</label>
-              <input id="mh-title" type="text" required value="${esc(h.title)}" placeholder="e.g. Monthly savings check" class="ym-input" />
-            </div>
+            <div><label class="block text-xs font-medium mb-1">Habit name</label><input id="mh-title" type="text" required value="${esc(h.title)}" class="ym-input" /></div>
             <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium mb-1">Category</label>
-                <select id="mh-cat" class="ym-select">${CATEGORIES.map(c => `<option value="${c.id}" ${h.category===c.id?'selected':''}>${c.label}</option>`).join('')}</select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium mb-1">Pts / month</label>
-                <input id="mh-pts" type="number" min="1" max="100" value="${h.pointsPerMonth}" class="ym-input num" />
-              </div>
+              <div><label class="block text-xs font-medium mb-1">Category</label><select id="mh-cat" class="ym-select">${CATEGORIES.map(c => `<option value="${c.id}" ${h.category===c.id?'selected':''}>${c.label}</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-medium mb-1">Pts / month</label><input id="mh-pts" type="number" min="1" max="100" value="${h.pointsPerMonth}" class="ym-input num" /></div>
             </div>
             <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--ym-border);">
               ${ex ? `<button type="button" id="mh-del" class="text-xs font-medium cursor-pointer" style="color:var(--ym-danger);">Delete</button>` : '<span></span>'}
@@ -1767,22 +2227,14 @@
         `);
         document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
         const del = document.getElementById('mh-del');
-        if (del) del.addEventListener('click', () => {
-          pushUndo(); state.habits = state.habits.filter(x => x.id !== ex.id);
-          saveState(); closeModal(); renderAll();
-        });
+        if (del) del.addEventListener('click', () => { pushUndo(); state.habits = state.habits.filter(x => x.id !== ex.id); saveState(); closeModal(); renderAll(); });
         document.getElementById('m-hab').addEventListener('submit', (e) => {
           e.preventDefault();
           const title = document.getElementById('mh-title').value.trim();
           if (!title) return;
           pushUndo();
-          if (ex) {
-            ex.title = title;
-            ex.category = document.getElementById('mh-cat').value;
-            ex.pointsPerMonth = Math.max(1, Number(document.getElementById('mh-pts').value) || 10);
-          } else {
-            state.habits.push({ id: uid('h'), year: state.activeYear, title, category: document.getElementById('mh-cat').value, pointsPerMonth: Math.max(1, Number(document.getElementById('mh-pts').value) || 10), months: Array(12).fill(false) });
-          }
+          if (ex) { ex.title = title; ex.category = document.getElementById('mh-cat').value; ex.pointsPerMonth = Math.max(1, Number(document.getElementById('mh-pts').value) || 10); }
+          else state.habits.push({ id: uid('h'), year: state.activeYear, title, category: document.getElementById('mh-cat').value, pointsPerMonth: Math.max(1, Number(document.getElementById('mh-pts').value) || 10), months: Array(12).fill(false) });
           saveState(); closeModal(); renderAll();
         });
       }
@@ -1819,20 +2271,20 @@
               <h2 class="text-base font-bold">Custom Achievement</h2>
               <button type="button" data-close class="w-8 h-8 rounded-lg hover:bg-[var(--ym-surface)] cursor-pointer muted text-lg leading-none">×</button>
             </div>
-            <div><label class="block text-xs font-medium mb-1">Title</label><input id="ma-title" type="text" required placeholder="e.g. Marathon Finisher" class="ym-input" /></div>
-            <div><label class="block text-xs font-medium mb-1">Description</label><input id="ma-desc" type="text" required placeholder="e.g. Finish 25 tasks this year" class="ym-input" /></div>
+            <div><label class="block text-xs font-medium mb-1">Title</label><input id="ma-title" type="text" required placeholder="e.g. 7-Day Planner" class="ym-input" /></div>
+            <div><label class="block text-xs font-medium mb-1">Description</label><input id="ma-desc" type="text" required placeholder="e.g. Complete 5 perfect days" class="ym-input" /></div>
             <div class="grid grid-cols-3 gap-3">
               <div class="col-span-2">
                 <label class="block text-xs font-medium mb-1">Metric</label>
                 <select id="ma-type" class="ym-select">
-                  <option value="tasks_done">Tasks done</option>
-                  <option value="total_task_points">Task points</option>
+                  <option value="all_done">Total tasks done</option>
+                  <option value="perfect_days">Perfect days</option>
                   <option value="perfect_months">Perfect months</option>
-                  <option value="daily_checks">Calendar days</option>
+                  <option value="daily_checks">Calendar days checked</option>
                   <option value="best_habit_months">Habit months</option>
                 </select>
               </div>
-              <div><label class="block text-xs font-medium mb-1">Target</label><input id="ma-target" type="number" min="1" value="25" class="ym-input num" /></div>
+              <div><label class="block text-xs font-medium mb-1">Target</label><input id="ma-target" type="number" min="1" value="5" class="ym-input num" /></div>
             </div>
             <div class="grid grid-cols-3 gap-3">
               <div><label class="block text-xs font-medium mb-1">Bonus</label><input id="ma-bonus" type="number" min="5" max="1000" value="50" class="ym-input num" /></div>
@@ -1868,12 +2320,13 @@
         const m = computeMetrics(state.activeYear);
         renderHero(m);
 
-        ['checklist','calendar','leaderboard','score'].forEach(v => {
+        ['daily','monthly','calendar','leaderboard','score'].forEach(v => {
           document.getElementById(`nav-${v}`).classList.toggle('active', state.activeView === v);
           document.getElementById(`view-${v}`).classList.toggle('hidden', state.activeView !== v);
         });
 
-        if (state.activeView === 'checklist') renderChecklist(m);
+        if (state.activeView === 'daily') renderDaily(m);
+        else if (state.activeView === 'monthly') renderMonthly(m);
         else if (state.activeView === 'calendar') renderCalendar(m);
         else if (state.activeView === 'leaderboard') renderLeaderboard(m);
         else renderScore(m);
@@ -1882,14 +2335,13 @@
       /* ---------------- Global Events ---------------- */
       document.getElementById('year-prev').addEventListener('click', () => { state.activeYear = Math.max(2020, state.activeYear - 1); saveState(); syncBaselines(); renderAll(); });
       document.getElementById('year-next').addEventListener('click', () => { state.activeYear = Math.min(2035, state.activeYear + 1); saveState(); syncBaselines(); renderAll(); });
-      ['checklist','calendar','leaderboard','score'].forEach(v => {
+      ['daily','monthly','calendar','leaderboard','score'].forEach(v => {
         document.getElementById(`nav-${v}`).addEventListener('click', () => { state.activeView = v; saveState(); renderAll(); });
       });
       document.querySelectorAll('[data-theme-pick]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themePick)));
-      document.getElementById('btn-add').addEventListener('click', () => openTaskModal(null));
+      document.getElementById('btn-add').addEventListener('click', openUnifiedAddModal);
       document.getElementById('modal-backdrop').addEventListener('click', closeModal);
 
-      // More menu
       const moreBtn = document.getElementById('btn-more');
       const moreMenu = document.getElementById('more-menu');
       moreBtn.addEventListener('click', (e) => {
@@ -1922,7 +2374,7 @@
             const p = JSON.parse(String(r.result));
             if (!p || !Array.isArray(p.tasks)) throw new Error('Invalid file');
             pushUndo(); state = hydrateState(p); applyTheme(state.theme); saveState(); syncBaselines(); renderAll();
-            showToast('Backup imported', `${state.tasks.length} tasks loaded`, 'success');
+            showToast('Backup imported', 'Data restored cleanly', 'success');
           } catch { showToast('Import failed', 'Invalid Yearmark backup JSON.', 'muted'); }
         };
         r.readAsText(f); e.target.value = '';
@@ -1931,14 +2383,16 @@
         moreMenu.classList.add('hidden'); pushUndo();
         const th = state.theme;
         state = buildSeed(); applyTheme(th); saveState(); syncBaselines(); renderAll();
-        showToast('Sample year restored', '2026 demo goals & rivals loaded', 'primary');
+        showToast('Sample data restored', 'Daily tasks, monthly goals & rivals loaded', 'primary');
       });
       document.getElementById('menu-clear').addEventListener('click', () => {
         moreMenu.classList.add('hidden'); pushUndo();
         const y = state.activeYear;
+        state.dailyTasks = state.dailyTasks.filter(d => !d.date.startsWith(`${y}-`));
         state.tasks = state.tasks.filter(t => t.year !== y);
         state.habits = state.habits.filter(h => h.year !== y);
         Object.keys(state.dailyChecks).forEach(k => { if (k.startsWith(`${y}-`)) delete state.dailyChecks[k]; });
+        Object.keys(state.dailyNotes).forEach(k => { if (k.startsWith(`${y}-`)) delete state.dailyNotes[k]; });
         Object.keys(state.monthRemarks).forEach(k => { if (k.startsWith(`${y}-`)) delete state.monthRemarks[k]; });
         saveState(); syncBaselines(); renderAll();
         showToast(`Cleared ${y}`, 'Use Menu → Undo to restore.', 'muted');
@@ -1959,7 +2413,7 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => {});
         });
       }
     })();
